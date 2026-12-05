@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'?')+' @'+(e.filename||'')+':'+(e.lineno||0)+':'+(e.colno||0));},true);</script>
+<meta charset="utf-8">
+<title>中国地图 · 省/市/区县 + 交通站点</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  :root{
+    --bg0:#05080f; --bg1:#0a1120; --bg2:#0d1730;
+    --ink:#e8f0ff; --ink-dim:#8fa0bd;
+    --card:rgba(10,16,28,.88); --edge:rgba(140,175,225,.18);
+    --accent:#6fb0ff; --fs:12px; --fsc:11px; --fsd:9px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;background:var(--bg0)}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;
+  }
+  #map{
+    position:absolute;inset:0;z-index:1;
+    background:radial-gradient(120% 90% at 50% 45%, var(--bg2) 0%, var(--bg1) 42%, var(--bg0) 100%);
+  }
+  .leaflet-container{background:transparent;font-family:inherit;cursor:grab}
+  .leaflet-container:active{cursor:grabbing}
+  .leaflet-interactive{transition:fill-opacity .16s linear, stroke-opacity .16s linear}
+
+  /* ---------- 顶部 ---------- */
+  #topbar{position:absolute;left:20px;top:18px;z-index:600;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:baseline;gap:9px;font-size:17px;font-weight:700;letter-spacing:.16em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .brand i{font-style:normal;font-size:11px;letter-spacing:.22em;font-weight:500;color:var(--ink-dim)}
+  .searchwrap{position:relative}
+  #q{
+    width:190px;height:32px;border-radius:16px;padding:0 14px 0 32px;
+    background:rgba(12,20,34,.78);border:1px solid var(--edge);
+    color:var(--ink);font-size:12.5px;letter-spacing:.06em;outline:none;
+    transition:border-color .2s,width .2s,background .2s;backdrop-filter:blur(8px);
+  }
+  #q::placeholder{color:#67799a;letter-spacing:.08em}
+  #q:focus{width:236px;border-color:rgba(111,176,255,.5);background:rgba(14,24,40,.92)}
+  .searchwrap::before{content:"";position:absolute;left:12px;top:11px;width:9px;height:9px;border:1.4px solid #7f92b3;border-radius:50%;z-index:1}
+  .searchwrap::after{content:"";position:absolute;left:19px;top:19px;width:5px;height:1.4px;background:#7f92b3;transform:rotate(45deg);z-index:1}
+  #sug{
+    position:absolute;left:0;top:38px;width:236px;max-height:0;overflow:hidden;
+    background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    backdrop-filter:blur(12px);box-shadow:0 12px 34px rgba(0,0,0,.5);transition:max-height .18s ease;
+  }
+  #sug.on{max-height:260px;overflow:auto}
+  #sug div{padding:8px 12px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;color:#cfdcf2;letter-spacing:.04em}
+  #sug div:hover,#sug div.act{background:rgba(111,176,255,.14);color:#fff}
+  #sug div span{color:#6f83a5;font-size:11px}
+
+  /* ---------- 右侧按钮 ---------- */
+  #tools{position:absolute;right:18px;top:18px;z-index:600;display:flex;flex-direction:column;gap:8px}
+  #tools button{
+    width:34px;height:34px;border-radius:9px;border:1px solid var(--edge);
+    background:rgba(12,20,34,.72);color:#b9cbe8;font-size:15px;line-height:1;
+    cursor:pointer;backdrop-filter:blur(8px);transition:.15s;display:grid;place-items:center;
+  }
+  #tools button:hover{background:rgba(111,176,255,.18);color:#fff;border-color:rgba(111,176,255,.45)}
+  #tools button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+  /* ---------- HUD ---------- */
+  #hud{
+    position:absolute;left:50%;top:20px;transform:translate(-50%,-14px);z-index:610;
+    display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;
+    background:rgba(10,17,30,.82);border:1px solid rgba(140,175,225,.22);
+    backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;
+  }
+  #hud.on{opacity:1;transform:translate(-50%,0)}
+  #hud b{font-size:15px;font-weight:700;letter-spacing:.16em}
+  #hud em{font-style:normal;font-size:11.5px;color:var(--ink-dim);letter-spacing:.1em}
+  #hud u{width:1px;height:14px;background:var(--edge);text-decoration:none}
+  #hud .tag{font-size:9.5px;letter-spacing:.16em;color:#7f95b8;border:1px solid rgba(140,175,225,.2);padding:2px 6px;border-radius:4px}
+
+  /* ---------- 左下 设置 ---------- */
+  #panel{
+    position:absolute;left:20px;bottom:40px;z-index:600;width:222px;
+    background:var(--card);border:1px solid var(--edge);border-radius:12px;
+    backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:12px;overflow:hidden;
+  }
+  #panel .hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;cursor:pointer;color:#a9bcd8;letter-spacing:.16em;font-size:10.5px}
+  #panel .hd svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.7;transition:.2s}
+  #panel.min .hd svg{transform:rotate(-90deg)}
+  #panel .bd{padding:2px 12px 10px;display:grid;gap:7px;transition:opacity .18s}
+  #panel.min .bd{display:none}
+  .row{display:flex;align-items:center;gap:8px;cursor:pointer;color:#c3d2e8;letter-spacing:.04em;font-size:11.5px}
+  .row input{appearance:none;width:26px;height:14px;border-radius:8px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:.18s;flex:0 0 auto}
+  .row input::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#8ea3c0;transition:.18s}
+  .row input:checked{background:rgba(111,176,255,.55)}
+  .row input:checked::after{left:14px;background:#fff}
+  /* 市界线用 pane 级阴影衬出暗缝，比逐条描边省 100+ 个 SVG 节点 */
+  .leaflet-city-pane{filter:drop-shadow(0 0 1.1px rgba(2,5,12,.95)) drop-shadow(0 0 2.2px rgba(2,5,12,.6))}
+  #legend{margin-top:4px;padding-top:8px;border-top:1px solid rgba(140,175,225,.14);display:grid;gap:6px;font-size:10.5px;color:#8ea3c0}
+  #legend div{display:flex;align-items:center;gap:7px}
+
+  /* 城市面板 */
+  #cityPanel{position:fixed;right:14px;top:118px;width:298px;max-height:calc(100vh - 146px);
+    display:none;flex-direction:column;background:rgba(8,14,24,.92);backdrop-filter:blur(14px);
+    border:1px solid rgba(140,175,225,.22);border-radius:12px;color:#cfe0f8;
+    box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+  #cityPanel.on{display:flex}
+  #cityPanel .ch{display:flex;align-items:baseline;gap:8px;padding:11px 12px 9px;
+    border-bottom:1px solid rgba(140,175,225,.16)}
+  #cityPanel .ch b{font-size:16px;color:#fff;letter-spacing:.04em}
+  #cityPanel .ch span{font-size:10.5px;color:#8ea3c0}
+  #cityPanel .ch i{margin-left:auto;cursor:pointer;color:#8ea3c0;font-style:normal;font-size:17px;line-height:1}
+  #cityPanel .ch i:hover{color:#fff}
+  #cityPanel .cbody{overflow:auto;padding:6px 12px 12px;flex:1 1 auto;min-height:0}
+  #cityPanel .cbody::-webkit-scrollbar{width:8px}
+  #cityPanel .cbody::-webkit-scrollbar-thumb{background:rgba(140,175,225,.38);border-radius:4px}
+  #cityPanel h4{margin:8px 0 4px;font-size:10.5px;font-weight:600;color:#8ea3c0;letter-spacing:.1em}
+  #cityPanel h4 em{font-style:normal;color:#6c7f99;margin-left:6px;letter-spacing:0}
+  #cityPanel .chips{display:flex;flex-wrap:wrap;gap:4px}
+  #cityPanel .chip{padding:2px 7px;border-radius:5px;background:rgba(140,175,225,.1);
+    border:1px solid rgba(140,175,225,.2);cursor:pointer;font-size:10.5px;color:#c3d5ec;
+    transition:.14s;line-height:1.5}
+  #cityPanel .chip:hover{background:rgba(140,175,225,.28);color:#fff}
+  #cityPanel .chip.poi{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.32);color:#dcd0ff}
+  #cityPanel .chip.st{background:rgba(232,176,104,.12);border-color:rgba(232,176,104,.3);color:#ffe0b6}
+  #cityPanel .chip.more{cursor:default;color:#6c7f99;background:none;border-style:dashed;border-color:rgba(140,175,225,.2)}
+  .pdot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:7px;height:7px;
+    border-radius:50%;background:#c3aaff;border:1px solid #2a1f45;box-shadow:0 0 6px rgba(167,139,250,.7)}
+  .pdot b{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:400;
+    color:#e3d9ff;white-space:nowrap;text-shadow:0 1px 3px #000}
+
+  /* 旅游路线 */
+  #routeBox{margin-top:9px;padding-top:9px;border-top:1px solid rgba(140,175,225,.14)}
+  #favBox{margin-top:9px;padding-top:9px;border-top:1px solid rgba(140,175,225,.14)}
+  #fStat{margin-top:6px;font-size:10px;line-height:1.55;color:#8ea3c0}
+  #fName{display:block;width:100%;margin-top:5px;box-sizing:border-box;font:inherit;font-size:10px;
+    padding:4px 6px;border-radius:5px;color:#dbe7fa;background:rgba(10,18,30,.7);
+    border:1px solid rgba(140,175,225,.26);outline:none}
+  #rIOTools{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
+  #rIOTools button{flex:1 1 auto;font:inherit;font-size:9.5px;padding:3px 4px;border-radius:5px;cursor:pointer;
+    color:#b9cbe4;background:rgba(140,175,225,.1);border:1px solid rgba(140,175,225,.24);white-space:nowrap}
+  #rIOTools button:hover{background:rgba(140,175,225,.24);color:#fff}
+  #rIOTools button:disabled{opacity:.4;cursor:default}
+  /* 搜索命中点的脉冲圈 */
+  .flash{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+    border:2px solid #9fd0ff;box-shadow:0 0 12px rgba(120,180,255,.9);animation:flash 1.1s ease-out 2}
+  @keyframes flash{0%{transform:scale(.4);opacity:1}100%{transform:scale(5);opacity:0}}
+  /* 收藏点图钉 */
+  .favpin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);width:0;height:0}
+  .favpin b{display:block;width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg) translate(0,-4px);
+    background:#ffd479;border:1.4px solid #7a5a12;box-shadow:0 0 6px rgba(255,200,90,.55)}
+  .favpin span{position:absolute;left:9px;top:-13px;font-size:9.5px;color:#ffe9b8;white-space:nowrap;
+    text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
+  .rhd{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#b8cbe6;letter-spacing:.06em}
+  .rhd button{font:inherit;font-size:10.5px;color:#dcd0ff;background:rgba(167,139,250,.16);
+    border:1px solid rgba(167,139,250,.45);border-radius:6px;padding:3px 8px;cursor:pointer;transition:.15s}
+  .rhd button:hover{background:rgba(167,139,250,.3)}
+  .rhd button.on{background:#a78bfa;color:#12121c;border-color:#a78bfa}
+  #rStat{margin-top:7px;font-size:10.5px;line-height:1.6;color:#8ea3c0;min-height:15px}
+  #rStat b{color:#d9c9ff;font-weight:600}
+  #rActs{display:none;gap:6px;margin-top:7px}
+  #rActs.on{display:flex}
+  #rActs button{flex:1;font:inherit;font-size:10.5px;padding:4px 0;border-radius:6px;cursor:pointer;
+    color:#c9d8ee;background:rgba(140,175,225,.12);border:1px solid rgba(140,175,225,.28)}
+  #rActs button:hover{background:rgba(140,175,225,.24);color:#fff}
+  #rName{display:none;width:100%;margin-top:6px;box-sizing:border-box;font:inherit;font-size:10.5px;
+    padding:5px 7px;border-radius:6px;color:#dbe7fa;background:rgba(10,18,30,.7);
+    border:1px solid rgba(140,175,225,.3);outline:none}
+  #rName.on{display:block}
+  .rlist{margin-top:7px;display:grid;gap:4px}
+  .rlist .ri{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#b8cbe6;
+    background:rgba(140,175,225,.08);border-radius:6px;padding:4px 5px;cursor:pointer;min-width:0}
+  .rlist .ri:hover{background:rgba(140,175,225,.18)}
+  .rlist .ri u{display:block;width:8px;height:8px;border-radius:50%;flex:0 0 8px;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+  .rlist .ri span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rlist .ri em{flex:0 0 auto;font-style:normal;color:#8fa5c2;font-size:10px;
+    font-variant-numeric:tabular-nums;letter-spacing:0}
+  .rlist .ri i{flex:0 0 auto;font-style:normal;color:#c6d8f0;padding:1px 5px;cursor:pointer;
+    font-size:10px;line-height:1.35;border:1px solid rgba(140,175,225,.3);border-radius:4px;
+    background:rgba(140,175,225,.1);transition:.12s}
+  .rlist .ri i:hover{color:#fff;background:rgba(140,175,225,.3)}
+  .rlist .ri i.ed{color:#cfdff5}
+  .rlist .ri i.del{color:#e9a3ab;border-color:rgba(233,163,171,.35);background:rgba(233,163,171,.1);font-size:11px}
+  .rlist .ri i.del:hover{background:rgba(233,163,171,.32);color:#fff}
+  .rlist .ri.hide-r{opacity:.45}
+  .rwd{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:grid;place-items:center;
+    width:17px;height:17px;border-radius:50%;background:rgba(18,12,32,.96);
+    border:1.3px solid #b79bff;color:#fff;font:700 10px/1 "Microsoft YaHei",sans-serif;
+    box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+  .sw{width:14px;height:0;border-top-width:2px;border-top-style:solid;display:inline-block;flex:0 0 auto}
+
+  .leaflet-control-scale{font-size:10px;margin-bottom:8px!important;margin-left:20px!important}
+  .leaflet-control-scale-line{background:rgba(10,16,28,.6);border-color:rgba(150,175,215,.35);color:#8fa0bd;border-radius:2px;padding:1px 6px;letter-spacing:.08em}
+
+  /* ---------- 各级标签 ---------- */
+  .plabel,.clabel,.dlabel,.klabel{background:none;border:none}
+  .plabel span{
+    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    font-size:var(--fs);font-weight:600;letter-spacing:.14em;white-space:nowrap;color:#e9f1ff;
+    text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 14px rgba(4,8,16,.9),0 0 2px rgba(4,8,16,1);
+    transition:opacity .18s linear,color .18s;will-change:opacity;
+  }
+  .plabel.dim span{opacity:.5}
+  .plabel.hide span{opacity:0!important;display:none}
+  .plabel.hot span{color:#fff;text-shadow:0 0 18px rgba(111,176,255,.75),0 1px 4px #000}
+
+  .clabel span{
+    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    font-size:var(--fsc);font-weight:500;letter-spacing:.06em;white-space:nowrap;color:#cfe0f8;
+    text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(4,8,16,.9);
+    transition:opacity .18s;will-change:opacity;
+  }
+  .dlabel span{
+    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    font-size:var(--fsd);font-weight:600;letter-spacing:.04em;white-space:nowrap;color:#cfdff4;
+    text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 7px rgba(4,8,16,.9);
+    transition:opacity .18s;will-change:opacity;
+  }
+  .clabel.hide span,.dlabel.hide span{opacity:0}
+
+  /* 省会点 */
+  .klabel i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#7fc4ff;
+    box-shadow:0 0 0 1.5px rgba(6,12,22,.9),0 0 10px rgba(111,176,255,.9)}
+  .klabel b{position:absolute;left:7px;top:0;transform:translateY(-50%);font-size:11px;font-weight:500;
+    letter-spacing:.1em;white-space:nowrap;color:#cfe0f8;text-shadow:0 1px 3px #000,0 0 8px rgba(4,8,16,.95);transition:opacity .18s}
+  .klabel.hide{opacity:0}
+
+  /* ---------- 火车 / 机场 图标 ---------- */
+  .ticon{
+    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    transition:opacity .18s, transform .18s;
+  }
+  /* 机场=圆角方块，火车站=圆形，形状本身就能区分 */
+  .ticon.a{border-radius:5px}
+  .ticon svg{display:block}
+  .ticon.a{
+    background:rgba(6,18,32,.92);border:1px solid rgba(110,208,255,.9);color:#c9ecff;
+    box-shadow:0 0 0 1.5px rgba(4,8,16,.7),0 0 12px rgba(80,190,255,.45);
+  }
+  .ticon.a svg{width:56%;height:56%;fill:currentColor}
+  .ticon.s{
+    background:rgba(26,18,8,.92);border:1px solid rgba(232,176,104,.85);color:#ffe0b6;
+    box-shadow:0 0 0 1.5px rgba(4,8,16,.7),0 0 9px rgba(232,176,104,.35);
+  }
+  .ticon.s svg{width:60%;height:60%;fill:currentColor}
+  .ticon b{
+    position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);
+    font-size:9.5px;font-weight:400;letter-spacing:.04em;white-space:nowrap;
+    color:#ffd9a8;text-shadow:0 1px 3px #000,0 0 8px rgba(4,8,16,.95);
+  }
+  .ticon.a b{color:#cfeaff}
+  .ticon.s b{color:#ffe3bd}
+  .ticon.hide{opacity:0;pointer-events:none}
+  .ticon.nob b{display:none}
+
+  /* ---------- 右侧信息卡 ---------- */
+  #card{
+    position:absolute;right:18px;top:150px;transform:translateX(14px);
+    width:222px;max-height:calc(100vh - 380px);overflow:auto;z-index:620;padding:16px 16px 14px;
+    background:var(--card);border:1px solid var(--edge);border-radius:14px;
+    backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  #card.on{opacity:1;transform:translateX(0);pointer-events:auto}
+  #card h3{margin:0 0 2px;font-size:19px;letter-spacing:.1em;font-weight:700}
+  #card .sub{font-size:10.5px;letter-spacing:.18em;color:#6f83a5;margin-bottom:12px}
+  #card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0;font-size:12px}
+  #card dt{color:#7f93b3;letter-spacing:.06em}
+  #card dd{margin:0;text-align:right;color:#dbe7ff;letter-spacing:.04em}
+  #card .x{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;cursor:pointer;color:#8195b5;font-size:14px;transition:.15s}
+  #card .x:hover{background:rgba(255,255,255,.1);color:#fff}
+  #card .act{margin-top:13px;display:flex;gap:8px}
+  #card .act button{flex:1;height:28px;border-radius:8px;border:1px solid rgba(111,176,255,.35);
+    background:rgba(111,176,255,.14);color:#c9deff;font-size:11.5px;letter-spacing:.1em;cursor:pointer;font-family:inherit;transition:.15s}
+  #card .act button:hover{background:rgba(111,176,255,.3);color:#fff}
+
+  /* ---------- 右下 南海插图 ---------- */
+  #insetwrap{
+    position:absolute;right:18px;bottom:18px;z-index:600;width:160px;height:198px;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(150,185,235,.32);background:linear-gradient(160deg,#12213a,#0b1526);
+    backdrop-filter:blur(8px);box-shadow:0 14px 36px rgba(0,0,0,.5),inset 0 0 30px rgba(60,110,180,.16);
+  }
+  #inset{position:absolute;left:0;top:0;right:0;bottom:17px}
+  #insetcap{
+    position:absolute;left:0;right:0;bottom:0;height:17px;line-height:17px;
+    font-size:9px;letter-spacing:.22em;color:#a9c1de;text-align:center;
+    background:rgba(7,12,22,.92);border-top:1px solid rgba(140,175,225,.16);pointer-events:none;
+  }
+  #insetwrap.off{display:none}
+
+  #loading{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:615;
+    font-size:10.5px;letter-spacing:.18em;color:#8fa0bd;
+    background:rgba(10,17,30,.8);border:1px solid var(--edge);border-radius:999px;
+    padding:5px 14px;opacity:0;transition:opacity .2s;pointer-events:none;
+  }
+  #loading.on{opacity:1}
+
+  @media (max-width:760px){
+    #q{width:140px} #q:focus{width:170px}
+    #panel{transform:scale(.92);transform-origin:left bottom}
+    #card{width:200px}
+  }
+
+  /* ================= 浅色 / 打印主题 ================= */
+  body.light{
+    --bg0:#e9eef6; --bg1:#f4f8fd; --bg2:#ffffff;
+    --ink:#16233a; --ink-dim:#5c6f89;
+    --card:rgba(255,255,255,.95); --edge:rgba(64,104,154,.22); --accent:#2f6fb5;
+  }
+  body.light #map{background:radial-gradient(120% 90% at 50% 45%,#ffffff 0%,#f4f8fd 52%,#e6eef8 100%)}
+  body.light .plabel span{color:#16233a;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.95)}
+  body.light .plabel.hot span{color:#0b5fa8;text-shadow:0 0 12px rgba(60,130,220,.45),0 1px 0 #fff}
+  body.light .clabel span{color:#12324f;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.95)}
+  body.light .dlabel span{font-size:calc(var(--fsd) + .8px);font-weight:700;color:#17364f;text-shadow:0 1px 0 #fff,0 0 5px rgba(255,255,255,.9)}
+  body.light .ticon.a{background:#fff;border-color:#2f7fc0;color:#2c74b4;box-shadow:0 1px 3px rgba(20,50,90,.18)}
+  body.light .ticon.s{background:#fff;border-color:#b07a2a;color:#a06a1c}
+  body.light .ticon.a b{color:#1d4f7a;text-shadow:0 1px 0 #fff}
+  body.light .ticon.s b{color:#7a4f16;text-shadow:0 1px 0 #fff}
+  body.light .leaflet-city-pane{filter:none}
+  body.light #hud,body.light #panel,body.light #card,body.light #sug{background:var(--card);border-color:var(--edge)}
+  body.light #hud{color:#16233a}
+  body.light #topbar .brand{color:#16233a}
+  body.light .brand i{color:#5c6f89}
+  body.light #q{background:#fff;color:#16233a;border-color:var(--edge)}
+  body.light #panel .hd,body.light #legend div,body.light .row{color:#3c5372}
+  body.light .row input+span{background:rgba(64,104,154,.16)}
+  body.light .rlist .ri{background:rgba(64,104,154,.08);color:#22354d}
+  body.light .rlist .ri:hover{background:rgba(64,104,154,.16)}
+  body.light .rlist .ri em{color:#5c6f89}
+  body.light .rlist .ri i{color:#2b4a6d;border-color:rgba(64,104,154,.32);background:rgba(64,104,154,.08)}
+  body.light #rIOTools button{color:#2b4a6d;border-color:rgba(64,104,154,.28);background:rgba(64,104,154,.08)}
+  body.light #rStat,body.light #fStat,body.light #legend{color:#54697f}
+  body.light #card h3{color:#16233a}
+  body.light #card dt{color:#5c6f89}
+  body.light #card dd{color:#1d3149}
+  body.light .rtl button,body.light .rhd button{color:#23446b}
+  body.light .leaflet-control-zoom a{background:#fff;color:#16233a;border-color:var(--edge)}
+  body.light .favpin span{color:#7a5a12;text-shadow:0 1px 0 #fff}
+  body.light #fName,body.light #rName{background:#fff;color:#16233a;border-color:rgba(64,104,154,.34)}
+  body.light #fName::placeholder,body.light #rName::placeholder,body.light #q::placeholder{color:#8195ad}
+  body.light #fStat,body.light #rStat{color:#41566f}
+  body.light .rhd{color:#22385a}
+  body.light .rhd button{color:#274b74;background:rgba(64,104,154,.1);border-color:rgba(64,104,154,.38)}
+  body.light #legend div{color:#3a5169}
+  body.light #panel .hd{color:#1f3550}
+  body.light #insetwrap,body.light #inset{background:#fff;border-color:var(--edge)}
+  body.light #insetwrap .cap{color:#41566f}
+  body.light #legend .sw{opacity:1}
+  body.light #legend div:nth-child(1) .sw{border-color:#25415f!important;border-top-width:2.4px!important}
+  body.light #legend div:nth-child(2) .sw{border-color:#4a6b8d!important;border-top-width:1.6px!important}
+  body.light #legend div:nth-child(3) .sw{border-color:#7f97b0!important;border-top-width:1px!important;border-top-style:dashed!important}
+  body.light #legend div{font-size:10px}
+  @media print{
+    @page{size:A3 landscape;margin:6mm}
+    #topbar,#panel,#card,#hud,.leaflet-control-container,#insetwrap{display:none !important}
+    body,html{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="topbar">
+  <div class="brand">中国地图<i>CHINA · PROVINCES</i></div>
+  <div class="searchwrap">
+    <input id="q" placeholder="省份 / 省会" autocomplete="off" spellcheck="false">
+    <div id="sug"></div>
+  </div>
+</div>
+
+<div id="tools">
+  <button id="zi" title="放大">＋</button>
+  <button id="zo" title="缩小">－</button>
+  <button id="zr" title="复位视野"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="zshot" title="把当前视野存成 PNG"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.6-2h6.8L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+  <button id="zlight" title="浅色 / 打印模式"><svg viewBox="0 0 24 24"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+
+<div id="hud"><b></b><u></u><em></em><span class="tag">视野中心</span></div>
+
+<div id="panel">
+  <div class="hd" id="phd">显示设置 <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="bd">
+    <label class="row"><input type="checkbox" id="tProv" checked>省名</label>
+    <label class="row"><input type="checkbox" id="tCity" checked>地级市</label>
+    <label class="row"><input type="checkbox" id="tDist" checked>区县</label>
+    <label class="row"><input type="checkbox" id="tRail" checked>火车站</label>
+    <label class="row"><input type="checkbox" id="tAir" checked>机场</label>
+    <label class="row"><input type="checkbox" id="tFocus" checked>聚焦当前省份</label>
+    <label class="row"><input type="checkbox" id="tInset" checked>南海诸岛插图</label>
+    <div id="legend">
+      <div><span class="sw" style="border-color:rgba(198,219,251,.75)"></span>省界</div>
+      <div><span class="sw" style="border-color:rgba(220,236,255,.95);border-top-width:2px"></span>市界</div>
+      <div><span class="sw" style="border-color:rgba(111,156,201,.6);border-top-width:1px;border-top-style:dashed"></span>区县界</div>
+      <div><span style="width:11px;height:11px;border-radius:3px;border:1px solid #6ec8ff;color:#c9ecff;display:grid;place-items:center;flex:0 0 auto"><svg viewBox="0 0 24 24" style="width:7px;height:7px;fill:currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>机场</div>
+      <div><span style="width:10px;height:10px;border-radius:50%;border:1px solid #e8b068;color:#ffe0b6;display:grid;place-items:center;flex:0 0 auto"><svg viewBox="0 0 24 24" style="width:6px;height:6px;fill:currentColor"><path d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-5h-6V6h6zm3 0V6h6v6zm5 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span>火车站</div>
+    </div>
+    <div id="routeBox">
+      <div class="rhd"><span>旅游路线</span><button id="rDraw">开始标记</button></div>
+      <div id="rStat">点“开始标记”后在地图上连点</div>
+      <div id="rActs">
+        <button id="rUndo">撤销一点</button>
+        <button id="rSave">保存</button>
+        <button id="rClear">清空</button>
+      </div>
+      <input id="rName" placeholder="给路线起个名字（可不填）">
+      <div id="rList" class="rlist"></div>
+      <div id="rIOTools">
+        <button id="rExpGpx" title="导出为 GPX（手机导航/两步路可读）">GPX</button>
+        <button id="rExpGeo" title="导出为 GeoJSON（QGIS/网页地图可读）">GeoJSON</button>
+        <button id="rExpKml" title="导出为 KML（Google Earth 可读）">KML</button>
+        <button id="rImp" title="导入 GPX / KML / GeoJSON 文件">导入…</button>
+        <input type="file" id="rFile" accept=".gpx,.kml,.geojson,.json" style="display:none">
+      </div>
+    </div>
+    <div id="favBox">
+      <div class="rhd"><span>收藏点</span><button id="fAdd">＋ 标记</button></div>
+      <div id="fStat">点“＋ 标记”后在地图上点一下</div>
+      <input id="fName" placeholder="这个点叫什么（可不填）">
+      <div id="fList" class="rlist"></div>
+    </div>
+  </div>
+</div>
+
+<div id="card">
+  <div class="x" id="cx">×</div>
+  <h3 id="cName">—</h3>
+  <div class="sub" id="cSub">—</div>
+  <dl>
+    <dt>行政中心</dt><dd id="cCap">—</dd>
+    <dt>下辖行政区</dt><dd id="cNum">—</dd>
+    <dt>区划代码</dt><dd id="cAd">—</dd>
+    <dt>火车站</dt><dd id="cRail">—</dd>
+    <dt>机场</dt><dd id="cAir">—</dd>
+  </dl>
+  <div class="act"><button id="cZoom">放大到此省</button></div>
+</div>
+
+<div id="cityPanel">
+  <div class="ch"><b id="cyName">—</b><span id="cySub">—</span><i id="cyX">×</i></div>
+  <div class="cbody">
+    <h4>下辖区县 <em id="cyDistN"></em></h4><div class="chips" id="cyDist"></div>
+    <h4>火车站 <em id="cyRailN"></em></h4><div class="chips" id="cyRail"></div>
+    <h4>机场 <em id="cyAirN"></em></h4><div class="chips" id="cyAir"></div>
+    <h4>景点 <em id="cyPoiN"></em></h4><div class="chips" id="cyPoi"></div>
+  </div>
+</div>
+
+<div id="insetwrap"><div id="inset"></div><div id="insetcap">南海诸岛</div></div>
+<div id="loading">加载边界…</div>
+
+<script src="leaflet.js"></script>
+<script src="data.js"></script>
+<script src="transport.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ================= 基础数据 ================= */
+var FEAT = window.CN_GEO || [];
+var NAMED = FEAT.filter(function(f){ return !f.cx; });
+var JD = FEAT.filter(function(f){ return f.cx; });
+var TP = window.TRANSPORT || [];
+var FILLS = ['#5b8cf0','#2fbfa6','#9a6ff0','#e0925a','#3fa8e8','#8fd35f','#e8705b'];
+
+/* ================= 底图 ================= */
+var BOUNDS = (function(){
+  var b = L.latLngBounds([]);
+  NAMED.forEach(function(f){ f.p.forEach(function(r){ r.forEach(function(pt){ b.extend([pt[1],pt[0]]); }); }); });
+  return b;
+})();
+
+var map = L.map('map', {
+  zoomControl:false, attributionControl:false,
+  minZoom:3, maxZoom:13, zoomSnap:0.25, zoomDelta:0.5,
+  wheelPxPerZoomLevel:150, inertia:true, maxBoundsViscosity:.6
+});
+map.fitBounds(BOUNDS, {padding:[8,8], animate:false});
+map.setMaxBounds(BOUNDS.pad(1.4));
+
+['glow','prov','dist','cityEdge','city','nine','route','trans','labels'].forEach(function(p, i){
+  map.createPane(p);
+  map.getPane(p).style.zIndex = [390,400,404,396,412,420,425,430,640][i];
+});
+map.getPane('labels').style.pointerEvents = 'none';
+
+/* ================= 工具函数 ================= */
+function ringsOf(f){ return f.p.map(function(r){ return r.map(function(pt){ return [pt[1], pt[0]]; }); }); }
+
+function pip(lng, lat, ring){
+  var ins = false, n = ring.length, j = n - 1;
+  for (var i = 0; i < n; i++){
+    var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi)) ins = !ins;
+    j = i;
+  }
+  return ins;
+}
+function pipRings(lng, lat, rings){
+  for (var k = 0; k < rings.length; k++) if (pip(lng, lat, rings[k])) return true;
+  return false;
+}
+function bboxOf(rec){
+  if (!rec._bbox){
+    var bb = L.latLngBounds([]);
+    rec.p.forEach(function(r){ r.forEach(function(pt){ bb.extend([pt[1], pt[0]]); }); });
+    rec._bbox = bb;
+  }
+  return rec._bbox;
+}
+function provinceAt(latlng){
+  for (var k = 0; k < NAMED.length; k++){
+    var f = NAMED[k];
+    if (!bboxOf(f).contains(latlng)) continue;
+    if (pipRings(latlng.lng, latlng.lat, f.p)) return f;
+  }
+  return null;
+}
+function cityShort(name){
+  if (!name) return '';
+  var n = name;
+  var i = n.indexOf('族');
+  if (i > 0) n = n.slice(0, i);
+  n = n.replace(/自治州$/, '').replace(/地区$/, '').replace(/盟$/, '').replace(/特别行政区$/, '');
+  n = n.replace(/新区$/, '').replace(/自治县$/, '').replace(/县$/, '').replace(/区$/, '').replace(/旗$/, '').replace(/市$/, '');
+  return n || name;
+}
+
+/* ================= 按需加载 ================= */
+var loadingBox = document.getElementById('loading');
+var loadedChunk = {}, pendingChunk = {};
+function loadChunk(url, cb){
+  if (loadedChunk[url]) { cb && cb(); return; }
+  if (pendingChunk[url]) { cb && pendingChunk[url].push(cb); return; }
+  pendingChunk[url] = cb ? [cb] : [];
+  loadingBox.classList.add('on');
+  var s = document.createElement('script');
+  s.src = url;
+  s.onload = function(){
+    loadedChunk[url] = true;
+    var q = pendingChunk[url] || []; delete pendingChunk[url];
+    q.forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+    if (!Object.keys(pendingChunk).length) loadingBox.classList.remove('on');
+  };
+  s.onerror = function(){
+    delete pendingChunk[url];
+    if (!Object.keys(pendingChunk).length) loadingBox.classList.remove('on');
+    console.warn('无法加载', url);
+  };
+  document.head.appendChild(s);
+}
+
+/* ================= 各级图层 ================= */
+var glowGroup = L.layerGroup().addTo(map);
+var provGroup = L.layerGroup().addTo(map);
+var cityGroup = L.layerGroup().addTo(map);
+var distGroup = L.layerGroup().addTo(map);
+var transGroup = L.layerGroup().addTo(map);
+var labelGroup = L.layerGroup().addTo(map);
+
+var BY = {};
+var PLABELS = [];
+
+// 省份的三种状态配色，深/浅主题各一套（applyFocus 与 hover 都走这里，别再硬编码颜色）
+function provStyle(kind){
+  var dark = {
+    hot:   {fillOpacity:.42, opacity:1,    color:'#f4f9ff', weight:1.8},
+    dim:   {fillOpacity:.13, opacity:.42,  color:'#9db6d8', weight:1.1},
+    normal:{fillOpacity:.28, opacity:.62,  color:'#c6dbfb', weight:1.35}
+  };
+  var light = {
+    hot:   {fillOpacity:.55, opacity:1,    color:'#17456f', weight:1.9},
+    dim:   {fillOpacity:.5, opacity:.9,   color:'#6f879f', weight:1.15},
+    normal:{fillOpacity:1, opacity:1,    color:'#3a5a7f', weight:1.5}
+  };
+  return (lightMode ? light : dark)[kind];
+}
+
+// 市界 / 区县界：同样一套深浅配色，动态新建的市界也必须走这里，否则换主题后新建的仍是深色
+function cityEdgeStyle(){
+  return lightMode
+    ? {color:'#1e3a57', weight:1.6, opacity:1}
+    : {color:'#dcecff', weight:1.6, opacity:.92};
+}
+function distEdgeStyle(){
+  return lightMode
+    ? {color:'#3f5f7d', weight:1.25, opacity:1, dashArray:'5 3'}
+    : {color:'#8bb4dc', weight:.9, opacity:.5, dashArray:'3 4'};
+}
+NAMED.forEach(function(f, i){
+  var ll = ringsOf(f);
+  var color = f.fill || FILLS[i % FILLS.length];
+
+  L.polygon(ll, {
+    pane:'glow', color:'#02050b', weight:4.6, opacity:.95,
+    fill:true, fillColor:'#02050b', fillOpacity:.6, interactive:false
+  }).addTo(glowGroup);
+
+  var poly = L.polygon(ll, {
+    pane:'prov', color:'#e9f3ff', weight:1.9, opacity:.95,
+    fill:true, fillColor:color, fillOpacity:.28, lineJoin:'round', lineCap:'round'
+  }).addTo(provGroup);
+
+  poly._rec = f; poly._color = color;
+  BY[f.n] = {layer:poly, rec:f};
+
+  poly.on('mouseover', function(){
+    if (selected !== f.n) poly.setStyle(provStyle('hot'));
+    hot(f.n);
+    showHUD(f, false);
+  });
+  poly.on('mouseout', function(){
+    if (selected !== f.n) poly.setStyle(provStyle('normal'));
+    hot(null);
+    if (!selected) autoHUD();
+  });
+  poly.on('click', function(){ if (drawing) return; select(f.n); });
+
+  if (f.a){
+    var mk = L.marker([f.a[1], f.a[0]], {
+      pane:'labels', interactive:false, keyboard:false,
+      icon: L.divIcon({className:'plabel', html:'<span>'+f.sn+'</span>', iconSize:[0,0]})
+    }).addTo(labelGroup);
+    PLABELS.push({rec:f, marker:mk, el:mk.getElement(), span:mk.getElement().querySelector('span'), area:0});
+  }
+});
+
+JD.forEach(function(f){
+  L.polygon(ringsOf(f), {pane:'nine', color:'#5c86b8', weight:1.1, opacity:.55, fill:false,
+    dashArray:'5 7', interactive:false}).addTo(map);
+});
+
+/* ================= 地级市 / 区县 ================= */
+var CITY = {}, CITY_LAYERS = {}, CITY_LABELS = {};
+var DIST = {}, DIST_LAYERS = {}, DIST_LABELS = {};
+// 直辖市的下级就是「区」，按区县级样式与阈值显示，避免市级视角就刷出一堆区名
+var DIRECT = {'110000':1, '120000':1, '310000':1, '500000':1};
+
+function buildCity(provAd, after){
+  var recs = (window.CITY || {})[provAd];
+  if (!recs){ after && after(); return; }
+  CITY[provAd] = recs;
+  if (!CITY_LAYERS[provAd]){
+    var polys = [], labels = [];
+    var isDir = !!DIRECT[provAd];
+    recs.forEach(function(c){
+      var cpoly = L.polygon(ringsOf(c), Object.assign({
+        pane: isDir ? 'dist' : 'city', fill:false, lineJoin:'round',
+        interactive: !isDir, bubblingMouseEvents:false
+      }, isDir ? distEdgeStyle() : cityEdgeStyle())).addTo(isDir ? distGroup : cityGroup);
+      polys.push(cpoly);
+      // 城市地图（独立城市页 / 景点层）暂时停用：保留实现，恢复时把下一行换回 openCity 调用
+      // cpoly.on('click', function(){ if (drawing) return; openCity(c, provAd); });
+      cpoly.on('click', function(){ if (drawing) return; var pr = PROVBY[provAd]; if (pr) select(pr.n); });
+      if (!isDir){
+        cpoly.on('mouseover', function(){ cpoly.setStyle({color: lightMode ? '#0f3f66' : '#ffffff', weight:2.4}); });
+        cpoly.on('mouseout', function(){ cpoly.setStyle(cityEdgeStyle()); });
+      }
+      c._bbox = bboxOf(c);
+      c._short = cityShort(c.n);
+      var mk = L.marker([c.a[1], c.a[0]], {
+        pane:'labels', interactive:false, keyboard:false,
+        icon: L.divIcon({className: isDir ? 'dlabel' : 'clabel', html:'<span>'+c._short+'</span>', iconSize:[0,0]})
+      }).addTo(labelGroup);
+      labels.push({rec:c, marker:mk, el:mk.getElement(), span:mk.getElement().querySelector('span'),
+                   area:0, provAd:provAd, lv: isDir ? 'dist' : 'city'});
+    });
+    CITY_LAYERS[provAd] = polys;
+    CITY_LABELS[provAd] = labels;
+  }
+  after && after();
+}
+
+function buildDist(cityAd, after){
+  var recs = (window.DIST || {})[cityAd];
+  if (!recs){ after && after(); return; }
+  DIST[cityAd] = recs;
+  if (!DIST_LAYERS[cityAd]){
+    var polys = [], labels = [];
+    recs.forEach(function(d){
+      polys.push(L.polygon(ringsOf(d), Object.assign({
+        pane:'dist', fill:false, interactive:false, lineJoin:'round'
+      }, distEdgeStyle())).addTo(distGroup));
+      d._bbox = bboxOf(d);
+      d._short = cityShort(d.n);
+      var mk = L.marker([d.a[1], d.a[0]], {
+        pane:'labels', interactive:false, keyboard:false,
+        icon: L.divIcon({className:'dlabel', html:'<span>'+d._short+'</span>', iconSize:[0,0]})
+      }).addTo(labelGroup);
+      labels.push({rec:d, marker:mk, el:mk.getElement(), span:mk.getElement().querySelector('span'), area:0});
+    });
+    DIST_LAYERS[cityAd] = polys;
+    DIST_LABELS[cityAd] = labels;
+  }
+  after && after();
+}
+
+function ensureCity(provAd){
+  if (CITY[provAd]) return;
+  loadChunk('geo/c' + provAd + '.js', function(){ buildCity(provAd, function(){ layout(); autoHUD(); }); });
+}
+function ensureDist(cityAd){
+  if (DIST[cityAd] || pendingChunk['geo/d' + cityAd + '.js']) return;
+  loadChunk('geo/d' + cityAd + '.js', function(){ buildDist(cityAd, function(){ layout(); }); });
+}
+function clearDistricts(){
+  Object.keys(DIST_LAYERS).forEach(function(ad){
+    DIST_LAYERS[ad].forEach(function(p){ distGroup.removeLayer(p); });
+    DIST_LABELS[ad].forEach(function(o){ labelGroup.removeLayer(o.marker); });
+    delete DIST_LAYERS[ad]; delete DIST_LABELS[ad]; delete DIST[ad];
+  });
+}
+
+function refreshGeo(){
+  var z = map.getZoom();
+  var need = map.getBounds().pad(0.25);
+
+  if (z >= CITY_MIN) NAMED.forEach(function(f){ if (bboxOf(f).intersects(need)) ensureCity(f.ad); });
+
+  if (z >= DIST_MIN && showDist){
+    var want = {};
+    Object.keys(CITY).forEach(function(provAd){
+      CITY[provAd].forEach(function(c){
+        if (c._bbox && c._bbox.intersects(need)){ want[c.ad] = 1; ensureDist(c.ad); }
+      });
+    });
+    Object.keys(DIST_LAYERS).forEach(function(ad){
+      if (!want[ad]){
+        DIST_LAYERS[ad].forEach(function(p){ distGroup.removeLayer(p); });
+        DIST_LABELS[ad].forEach(function(o){ labelGroup.removeLayer(o.marker); });
+        delete DIST_LAYERS[ad]; delete DIST_LABELS[ad]; delete DIST[ad];
+      }
+    });
+  } else {
+    clearDistricts();
+  }
+}
+
+/* ================= 火车 / 机场 ================= */
+var AIR_ICON = '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+var RAIL_ICON = '<svg viewBox="0 0 24 24"><path d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-5h-6V6h6zm3 0V6h6v6zm5 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>';
+
+function minZoomFor(p){
+  if (p.t === 'a') return p.iata ? 6.4 : 8.2;   // 机场也要放大到一个省的尺度才出
+  return p.m ? 6.6 : 8.4;
+}
+function nameFrom(p, z){
+  if (p.t === 'a') return p.iata ? z >= 7.0 : z >= 8.4;
+  return p.m ? z >= 7.4 : z >= 8.6;
+}
+
+var GRID = {};
+TP.forEach(function(p, i){
+  var k = Math.floor(p.lng * 2) + ',' + Math.floor(p.lat * 2);
+  (GRID[k] = GRID[k] || []).push(i);
+});
+function tpInBounds(b){
+  var out = [];
+  var x0 = Math.floor(b.getWest() * 2), x1 = Math.floor(b.getEast() * 2);
+  var y0 = Math.floor(b.getSouth() * 2), y1 = Math.floor(b.getNorth() * 2);
+  for (var x = x0; x <= x1; x++){
+    for (var y = y0; y <= y1; y++){
+      var arr = GRID[x + ',' + y];
+      if (arr) for (var i = 0; i < arr.length; i++) out.push(TP[arr[i]]);
+    }
+  }
+  return out;
+}
+
+var TMARK = {};
+function shortAirName(n){
+  return n.replace(/国际/g, '').replace(/机场$/, '').trim();
+}
+function refreshTransport(){
+  var z = map.getZoom();
+  var want = {};
+  if (showAir || showRail){
+    var pts = tpInBounds(map.getBounds().pad(0.15));
+    for (var i = 0; i < pts.length; i++){
+      var p = pts[i];
+      var isAir = p.t === 'a';
+      if (isAir && !showAir) continue;
+      if (!isAir && !showRail) continue;
+      if (z < minZoomFor(p)) continue;
+      want[(isAir ? 'a' : 's') + p.n + p.lat.toFixed(3)] = p;
+    }
+  }
+
+  Object.keys(TMARK).forEach(function(k){
+    if (!want[k]){ transGroup.removeLayer(TMARK[k]); delete TMARK[k]; }
+  });
+
+  Object.keys(want).forEach(function(k){
+    var p = want[k];
+    var named = nameFrom(p, z);
+    var ex = TMARK[k];
+    if (ex){
+      var eel = ex.getElement();
+      if (eel) eel.classList.toggle('nob', !named);
+      return;
+    }
+    var big = p.t === 'a' ? !!p.iata : !!p.m;
+    var size = p.t === 'a' ? (big ? 18 : 14) : (big ? 13 : 10);
+    var lab = p.t === 'a' ? (p.iata || shortAirName(p.n)) : p.n;
+    var cls = 'ticon ' + (p.t === 'a' ? 'a' : 's') + (named ? '' : ' nob');
+    var mk = L.marker([p.lat, p.lng], {
+      pane:'trans', keyboard:false,
+      icon: L.divIcon({className:cls, html:(p.t === 'a' ? AIR_ICON : RAIL_ICON) + '<b>' + lab + '</b>', iconSize:[size, size]})
+    }).addTo(transGroup);
+    mk.bindTooltip((p.t === 'a' ? '机场 · ' : '火车站 · ') + p.n, {direction:'top', offset:[0,-8]});
+    TMARK[k] = mk;
+  });
+}
+
+/* ================= 旅游路线 ================= */
+var routeGroup = L.layerGroup().addTo(map);
+var savedGroup = L.layerGroup().addTo(map);
+var PALETTE = ['#a78bfa', '#5ee0c0', '#ff9f6b', '#6bb8ff', '#f4739d', '#c6ef6a', '#f2c14e', '#8fd8ff'];
+var drawing = false, rPts = [], saved = [], shown = {}, curColor = PALETTE[0], editingId = null;
+var ROUTE_KEY = 'cnmap.routes.v1';
+try { saved = JSON.parse(localStorage.getItem(ROUTE_KEY) || '[]') || []; } catch(e){ saved = []; }
+
+var rDrawBtn = document.getElementById('rDraw'), rStat = document.getElementById('rStat');
+var rActs = document.getElementById('rActs'), rName = document.getElementById('rName'), rList = document.getElementById('rList');
+var rLine = null, rGlow = null, rHit = null, rMarks = [];
+
+function hav(a, b){
+  var R = 6371.0088, rad = Math.PI / 180;
+  var dLat = (b[1] - a[1]) * rad, dLng = (b[0] - a[0]) * rad;
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function routeKm(pts){
+  var t = 0;
+  for (var i = 1; i < pts.length; i++) t += hav(pts[i-1], pts[i]);
+  return t;
+}
+function hrTxt(h){
+  if (!isFinite(h) || h <= 0) return '—';
+  if (h < 1) return Math.round(h * 60) + ' 分';
+  var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  if (mm === 60){ hh++; mm = 0; }
+  if (hh < 24) return hh + ' 时' + (mm ? ' ' + mm + ' 分' : '');
+  var d = Math.floor(hh / 24), rh = hh % 24;
+  return d + ' 天' + (rh ? ' ' + rh + ' 时' : '');
+}
+function kmTxt(d){ return d >= 100 ? Math.round(d).toLocaleString('zh-CN') + ' km' : d.toFixed(1) + ' km'; }
+function llOf(pts){ return pts.map(function(p){ return [p[1], p[0]]; }); }
+
+// 沿途经过哪些省：按真实边界逐段采样判定
+function provincesAlong(pts){
+  var out = [], seen = {};
+  for (var i = 0; i < pts.length - 1; i++){
+    var a = pts[i], b = pts[i+1], d = hav(a, b), n = Math.max(1, Math.ceil(d / 12));
+    for (var k = 0; k <= n; k++){
+      var t = k / n, lng = a[0] + (b[0] - a[0]) * t, lat = a[1] + (b[1] - a[1]) * t;
+      var f = provinceAt(L.latLng(lat, lng));
+      if (f){ var nm = f.sn || f.n; if (!seen[nm]){ seen[nm] = 1; out.push(nm); } }
+    }
+  }
+  return out;
+}
+function routeStats(){
+  var km = routeKm(rPts);
+  if (!rPts.length){
+    rStat.innerHTML = drawing
+      ? '在地图上点第一个点<br><span style="color:#6c7f99">两点之后：点线上插入新点 · 拖圆点移动位置</span>'
+      : '点“开始标记”后在地图上连点';
+    return;
+  }
+  var pr = provincesAlong(rPts);
+  var eta = '<br><span style="color:#7f95b3">用时估算：开车 ' + hrTxt(km / 85) +
+            ' · 高铁 ' + hrTxt(km / 240) + ' · 骑行 ' + hrTxt(km / 16) + '</span>';
+  rStat.innerHTML = '<b>' + kmTxt(km) + '</b> · ' + rPts.length + ' 个点' + eta +
+    (editingId ? ' · 编辑中' : '') +
+    (pr.length ? '<br>经过 ' + pr.join(' → ') : '') +
+    (drawing ? '<br><span style="color:#6c7f99">点线上插入新点 · 拖圆点移动位置</span>' : '');
+}
+
+function refreshLine(){
+  if (rLine){ rLine.setLatLngs(llOf(rPts)); rGlow.setLatLngs(llOf(rPts)); }
+  routeStats();
+}
+// 找离点击位置最近的一段（用于在中间插点）
+function segDist(p, a, b){
+  var cos = Math.cos(p[1] * Math.PI / 180);
+  var ax = a[0] * cos, ay = a[1], bx = b[0] * cos, by = b[1], px = p[0] * cos, py = p[1];
+  var dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+  var t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+function insertPoint(latlng){
+  var p = [latlng.lng, latlng.lat], best = 0, bd = 1e9;
+  for (var i = 0; i < rPts.length - 1; i++){
+    var d = segDist(p, rPts[i], rPts[i + 1]);
+    if (d < bd){ bd = d; best = i; }
+  }
+  rPts.splice(best + 1, 0, p);
+  drawRoute();
+}
+
+function drawRoute(){
+  routeGroup.clearLayers();
+  rMarks = [];
+  rLine = null; rGlow = null; rHit = null;
+  if (rPts.length > 1){
+    rGlow = L.polyline(llOf(rPts), {pane:'route', color:curColor, weight:12, opacity:.16,
+      lineCap:'round', lineJoin:'round', interactive:false}).addTo(routeGroup);
+    rLine = L.polyline(llOf(rPts), {pane:'route', color:curColor, weight:2.8, opacity:.95,
+      lineCap:'round', lineJoin:'round', interactive:false}).addTo(routeGroup);
+    // 一条透明的“命中线”：点线上任意位置就在那一段中间插一个点
+    rHit = L.polyline(llOf(rPts), {pane:'route', color:curColor, weight:16, opacity:.001,
+      interactive:true, bubblingMouseEvents:false, lineCap:'round'}).addTo(routeGroup);
+    rHit.on('click', function(e){ L.DomEvent.stop(e); insertPoint(e.latlng); });
+  }
+  // 途经点：可直接拖动调整
+  rPts.forEach(function(p, i){
+    var mk = L.marker([p[1], p[0]], {pane:'route', draggable:true, keyboard:false, autoPan:true,
+      icon: L.divIcon({className:'rwd', html:String(i + 1), iconSize:[17,17]})}).addTo(routeGroup);
+    var el = mk.getElement();
+    if (el){ el.style.borderColor = curColor; el.style.color = '#fff';
+             el.style.boxShadow = '0 0 0 3px ' + curColor + '2e'; el.style.cursor = 'grab'; }
+    mk.on('click', function(e){ L.DomEvent.stop(e); });
+    mk.on('drag', function(e){
+      var ll = e.target.getLatLng();
+      rPts[i] = [ll.lng, ll.lat];
+      refreshLine();
+    });
+    mk.on('dragend', function(){ routeStats(); });
+    rMarks.push(mk);
+  });
+  routeStats();
+  rActs.classList.toggle('on', rPts.length > 0 || drawing);
+  rName.classList.toggle('on', rPts.length > 1);
+}
+function setDrawing(on){
+  drawing = on;
+  rDrawBtn.textContent = on ? '结束标记' : '开始标记';
+  rDrawBtn.classList.toggle('on', on);
+  document.getElementById('map').style.cursor = on ? 'crosshair' : '';
+  drawRoute();
+}
+function renderSaved(){
+  savedGroup.clearLayers();
+  rList.innerHTML = '';
+  saved.forEach(function(rt){ if (shown[rt.id] === undefined) shown[rt.id] = true; });
+  saved.forEach(function(rt){
+    var c = rt.color || PALETTE[0];
+    var row = document.createElement('div');
+    row.className = 'ri' + (shown[rt.id] ? '' : ' hide-r');
+    row.innerHTML = '<u></u><span></span><em>' + kmTxt(rt.km || routeKm(rt.pts)) + '</em><i class="ed">改</i><i class="del">×</i>';
+    row.querySelector('u').style.background = c;
+    row.querySelector('span').textContent = rt.name;
+    row.title = rt.name + ' · ' + kmTxt(rt.km || routeKm(rt.pts));
+    row.onclick = function(e){
+      var t = e.target;
+      if (t.className === 'del'){
+        saved = saved.filter(function(x){ return x.id !== rt.id; });
+        delete shown[rt.id]; saveStore(); renderSaved(); return;
+      }
+      if (t.className === 'ed'){
+        rPts = rt.pts.map(function(p){ return [p[0], p[1]]; });
+        editingId = rt.id; curColor = c;
+        shown[rt.id] = false;
+        setDrawing(true);
+        jumpTo(L.latLngBounds(llOf(rPts)), {padding:[60,60]});
+        return;
+      }
+      shown[rt.id] = !shown[rt.id];
+      renderSaved();
+    };
+    rList.appendChild(row);
+
+    if (shown[rt.id]){
+      savedGroup.addLayer(L.polyline(llOf(rt.pts), {pane:'route', color:c, weight:9, opacity:.14,
+        lineCap:'round', lineJoin:'round', interactive:false}));
+      savedGroup.addLayer(L.polyline(llOf(rt.pts), {pane:'route', color:c, weight:2.2, opacity:.9,
+        dashArray:'7 5', interactive:false}));
+      rt.pts.forEach(function(p){
+        savedGroup.addLayer(L.circleMarker([p[1], p[0]], {pane:'route', radius:3.4,
+          color:c, weight:1.2, fillColor:'#12101c', fillOpacity:.9, interactive:false}));
+      });
+    }
+  });
+}
+function saveStore(){ try { localStorage.setItem(ROUTE_KEY, JSON.stringify(saved)); } catch(e){} }
+
+map.on('click', function(e){
+  if (favMode){ addFav(e.latlng.lat, e.latlng.lng); return; }
+  if (!drawing) return;
+  rPts.push([e.latlng.lng, e.latlng.lat]);
+  drawRoute();
+});
+
+rDrawBtn.onclick = function(){
+  if (drawing){ setDrawing(false); return; }
+  if (!editingId){ rPts = []; curColor = PALETTE[saved.length % PALETTE.length]; }
+  setDrawing(true);
+};
+document.getElementById('rUndo').onclick = function(){ rPts.pop(); drawRoute(); };
+document.getElementById('rClear').onclick = function(){
+  rPts = []; editingId = null; drawRoute();
+};
+document.getElementById('rSave').onclick = function(){
+  if (rPts.length < 2) return;
+  var nm = (rName.value || '').trim();
+  if (editingId){
+    var rt = saved.filter(function(x){ return x.id === editingId; })[0];
+    if (rt){ rt.pts = rPts.slice(); rt.km = routeKm(rPts); if (nm) rt.name = nm; }
+    editingId = null;
+  } else {
+    saved.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                name: nm || ('路线 ' + (saved.length + 1)),
+                pts: rPts.slice(), km: routeKm(rPts), color: curColor, at: new Date().toISOString()});
+  }
+  saveStore(); rName.value = ''; rPts = []; curColor = PALETTE[saved.length % PALETTE.length];
+  setDrawing(false); renderSaved();
+};
+
+/* ================= 城市地图 ================= */
+var poiGroup = L.layerGroup().addTo(map);
+var cityMode = null, cityOutline = null, cityBucket = -1;
+var PROVBY = {};
+NAMED.forEach(function(f){ PROVBY[f.ad] = f; });
+
+function inRec(rec, lat, lng){
+  for (var i = 0; i < rec.p.length; i++) if (pip(lng, lat, rec.p[i])) return true;
+  return false;
+}
+function ensurePoi(provAd, cb){
+  if (window.POI && window.POI[provAd]){ cb && cb(); return; }
+  loadChunk('poi/c' + provAd + '.js', function(){ cb && cb(); });
+}
+function cityPois(){
+  if (!cityMode) return [];
+  var all = (window.POI || {})[cityMode.provAd] || [];
+  var out = [], c = cityMode.rec.a;
+  for (var i = 0; i < all.length; i++){
+    if (inRec(cityMode.rec, all[i].la, all[i].ln)) out.push(all[i]);
+  }
+  out.sort(function(a, b){
+    return hav([c[0], c[1]], [a.ln, a.la]) - hav([c[0], c[1]], [b.ln, b.la]);
+  });
+  return out;
+}
+function cityPts(kind){
+  if (!cityMode) return [];
+  var out = [], c = cityMode.rec.a;
+  TP.forEach(function(p){
+    if (p.t !== kind) return;
+    if (inRec(cityMode.rec, p.lat, p.lng)) out.push(p);
+  });
+  out.sort(function(a, b){
+    return hav([c[0], c[1]], [a.lng, a.lat]) - hav([c[0], c[1]], [b.lng, b.lat]);
+  });
+  var seen = {}, uniq = [];
+  out.forEach(function(x){ if (!seen[x.n]){ seen[x.n] = 1; uniq.push(x); } });
+  return uniq;
+}
+var CHIPDATA = {};
+function chips(boxId, nId, items, cls, label, cap){
+  CHIPDATA[boxId] = {items:items, cls:cls, label:label, cap:cap || 12, nId:nId, open:false};
+  renderChips(boxId);
+}
+function renderChips(boxId){
+  var d = CHIPDATA[boxId], box = document.getElementById(boxId), n = document.getElementById(d.nId);
+  if (!d) return;
+  box.innerHTML = '';
+  n.textContent = d.items.length ? d.items.length + ' 个' : '无';
+  var limit = d.open ? d.items.length : d.cap;
+  d.items.slice(0, limit).forEach(function(it){
+    var el = document.createElement('div');
+    el.className = 'chip' + (d.cls ? ' ' + d.cls : '');
+    el.textContent = d.label(it);
+    el.title = it.n;
+    el.onclick = function(){ gotoPoint(it.lat, it.lng); };
+    box.appendChild(el);
+  });
+  if (d.items.length > limit){
+    var more = document.createElement('div');
+    more.className = 'chip more';
+    more.textContent = '展开全部 ' + d.items.length + ' 个';
+    more.onclick = function(){ d.open = true; renderChips(boxId); };
+    box.appendChild(more);
+  }
+}
+
+function gotoPoint(lat, lng){
+  map.flyTo([lat, lng], Math.max(map.getZoom(), 11.5), {duration:.5});
+  var ring = L.circleMarker([lat, lng], {pane:'route', radius:6, color:'#fff', weight:1.5,
+    fillColor:'#c3aaff', fillOpacity:.9, interactive:false}).addTo(map);
+  setTimeout(function(){ map.removeLayer(ring); }, 2200);
+}
+// 低缩放时按网格抽稀，避免中心城区糊成一团
+function poiCell(z){ return z >= 11 ? 0.006 : z >= 10 ? 0.014 : z >= 9 ? 0.032 : 0.075; }
+function thinPois(list, z){
+  var cell = poiCell(z), seen = {}, out = [];
+  for (var i = 0; i < list.length; i++){
+    var p = list[i];
+    var k = Math.floor(p.la / cell) + ',' + Math.floor(p.ln / cell);
+    if (seen[k]) continue;
+    seen[k] = 1; out.push(p);
+  }
+  return out;
+}
+function refreshCityPoi(){
+  poiGroup.clearLayers();
+  if (!cityMode) return;
+  var list = cityPois(), z = map.getZoom();
+  chips('cyPoi', 'cyPoiN', list.map(function(p){ return {n:p.n, lat:p.la, lng:p.ln}; }),
+        'poi', function(x){ return x.n; }, 8);
+  thinPois(list, z).slice(0, 400).forEach(function(p){
+    var mk = L.marker([p.la, p.ln], {pane:'trans', interactive:false, keyboard:false,
+      icon: L.divIcon({className:'pdot', html:'<b>' + p.n + '</b>', iconSize:[7,7]})}).addTo(poiGroup);
+    var el = mk.getElement();
+    if (el){ el.style.pointerEvents = 'none'; var b = el.querySelector('b'); if (b && z < 11.2) b.style.display = 'none'; }
+  });
+}
+function togglePoiNames(z){
+  poiGroup.eachLayer(function(m){
+    var el = m.getElement(); if (!el) return;
+    var b = el.querySelector('b'); if (b) b.style.display = z >= 11.2 ? '' : 'none';
+  });
+}
+function openCity(rec, provAd){
+  var isDir = !!DIRECT[provAd];
+  var prov = PROVBY[provAd] || null;
+  var target = isDir ? prov : rec;
+  if (!target) return;
+  cityMode = {rec:target, prov:prov, provAd:provAd, isDir:isDir, cityAd: isDir ? provAd : rec.ad};
+  cityBucket = -1;
+  if (selected) deselect();
+  document.getElementById('cityPanel').classList.add('on');
+  document.getElementById('cyName').textContent = isDir ? prov.n : (rec._short || cityShort(rec.n));
+  document.getElementById('cySub').textContent = isDir ? '直辖市 · 全市' : ((prov && prov.sn) ? prov.sn : '');
+
+  if (cityOutline){ map.removeLayer(cityOutline); cityOutline = null; }
+  cityOutline = L.polygon(ringsOf(target), {pane:'route', color:'#e3d4ff', weight:2.4, opacity:.95,
+    fillColor:'#a78bfa', fillOpacity:.1, interactive:false}).addTo(map);
+
+  map.flyToBounds(target._bbox || bboxOf(target), {padding:[40,40], maxZoom:11, duration:.6});
+
+  var fillDist = function(list){
+    chips('cyDist', 'cyDistN', list.map(function(d){
+      return {n:d._short || cityShort(d.n), lat:d.a[1], lng:d.a[0]};
+    }), '', function(x){ return x.n; }, 16);
+  };
+  var dists = isDir ? (CITY[provAd] || []) : (DIST[cityMode.cityAd] || []);
+  fillDist(dists);
+  if (!dists.length && !isDir){
+    loadChunk('geo/d' + cityMode.cityAd + '.js', function(){
+      buildDist(cityMode.cityAd, function(){ if (cityMode) fillDist(DIST[cityMode.cityAd] || []); });
+    });
+  }
+  chips('cyRail', 'cyRailN', cityPts('s'), 'st', function(x){ return x.n; }, 6);
+  chips('cyAir', 'cyAirN', cityPts('a'), 'st', function(x){ return x.iata ? x.n + ' · ' + x.iata : x.n; }, 4);
+
+  ensurePoi(provAd, function(){ if (cityMode) refreshCityPoi(); });
+  refreshCityPoi();
+}
+function closeCity(){
+  cityMode = null;
+  document.getElementById('cityPanel').classList.remove('on');
+  poiGroup.clearLayers();
+  if (cityOutline){ map.removeLayer(cityOutline); cityOutline = null; }
+}
+document.getElementById('cyX').onclick = closeCity;
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && cityMode) closeCity(); });
+
+/* ================= HUD ================= */
+var hudEl = document.getElementById('hud');
+var hudName = hudEl.querySelector('b');
+var hudCap = hudEl.querySelector('em');
+var hudTag = hudEl.querySelector('.tag');
+var hudSep = hudEl.querySelector('u');
+
+function showHUD(f, auto){
+  hudName.textContent = f.n;
+  hudCap.textContent = f.cap || '';
+  hudSep.style.display = f.cap ? '' : 'none';
+  hudTag.style.display = auto ? '' : 'none';
+  hudEl.classList.add('on');
+}
+function hideHUD(){ hudEl.classList.remove('on'); }
+
+var selected = null, hoverName = null;
+function autoHUD(){
+  if (hoverName) return;
+  if (map.getZoom() < 5.4){ if (!selected) hideHUD(); return; }
+  var f = selected ? BY[selected].rec : provinceAt(map.getCenter());
+  if (f) showHUD(f, !selected); else hideHUD();
+}
+function hot(name){
+  hoverName = name;
+  PLABELS.forEach(function(o){ o.el.classList.toggle('hot', !!name && o.rec.n === name); });
+}
+
+/* ================= 标签排版 ================= */
+var cvs = document.createElement('canvas').getContext('2d');
+var showProv = true, showCity = true, showDist = true, showRail = true, showAir = true, focusMode = true;
+
+// 市界/区县只在「看到一个省」的尺度才出，全国视角干干净净
+var CITY_MIN = 6.2, DIST_MIN = 8.2;
+function applyZoomLayers(){
+  var z = map.getZoom();
+  var cityOn = (showCity && z >= CITY_MIN) ? '' : 'none';
+  map.getPane('city').style.display = cityOn;
+  map.getPane('dist').style.display = (showDist && z >= DIST_MIN) ? '' : 'none';
+}
+
+function fontPx(){
+  var z = map.getZoom();
+  return Math.round(Math.max(10, Math.min(25, 10 + (z - 3.4) * 2.3)) * 10) / 10;
+}
+function cityFs(z){ return Math.round(Math.max(9, Math.min(15, 8 + (z - 5) * 1.5)) * 10) / 10; }
+function distFs(z){ return Math.round(Math.max(8.6, Math.min(12.5, 8.6 + (z - 8) * 1.3)) * 10) / 10; }
+
+function bboxArea(rec){
+  var bb = bboxOf(rec);
+  var p1 = map.latLngToContainerPoint(bb.getNorthWest());
+  var p2 = map.latLngToContainerPoint(bb.getSouthEast());
+  return Math.abs((p2.x - p1.x) * (p2.y - p1.y));
+}
+
+function layout(){
+  var z = map.getZoom();
+  var fsP = fontPx(), fsC = cityFs(z), fsD = distFs(z);
+  document.documentElement.style.setProperty('--fs', fsP + 'px');
+  document.documentElement.style.setProperty('--fsc', fsC + 'px');
+  document.documentElement.style.setProperty('--fsd', fsD + 'px');
+
+  var cw = map.getSize().x, ch = map.getSize().y;
+  var placed = [];
+
+  function free(r){
+    if (r.x < 6 || r.x + r.w > cw - 6 || r.y < 62 || r.y + r.h > ch - 6) return false;
+    for (var i = 0; i < placed.length; i++){
+      var q = placed[i];
+      if (!(r.x + r.w < q.x - 3 || r.x > q.x + q.w + 3 || r.y + r.h < q.y - 3 || r.y > q.y + q.h + 3)) return false;
+    }
+    return true;
+  }
+  function place(o, fs, tracking, allowOutside, requireInside){
+    var txt = o.span.textContent;
+    cvs.font = '600 ' + fs + 'px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    var m = {w: cvs.measureText(txt).width + fs * tracking * txt.length, h: fs * 1.5};
+    var p0 = map.latLngToContainerPoint([o.rec.a[1], o.rec.a[0]]);
+    var p = p0;
+    if (p.x < -600 || p.x > cw + 600 || p.y < -600 || p.y > ch + 600){ o.el.classList.add('hide'); return false; }
+    var bb = bboxOf(o.rec);
+    var b1 = map.latLngToContainerPoint(bb.getNorthWest());
+    var b2 = map.latLngToContainerPoint(bb.getSouthEast());
+    var box = {x1:Math.min(b1.x,b2.x), x2:Math.max(b1.x,b2.x), y1:Math.min(b1.y,b2.y), y2:Math.max(b1.y,b2.y)};
+    // 辖区完全不在屏幕内 → 不贴
+    if (box.x2 < 8 || box.x1 > cw - 8 || box.y2 < 66 || box.y1 > ch - 8){ o.el.classList.add('hide'); return false; }
+    // 辖区还在屏幕内、但锚点跑到视觉区外（常见于大省的上半部）→ 把锚点夹回可视区
+    var clamped = false;
+    if (p.x < 26 || p.x > cw - 26 || p.y < 74 || p.y > ch - 26){
+      p = L.point(Math.max(26, Math.min(cw - 26, p.x)), Math.max(74, Math.min(ch - 26, p.y)));
+      clamped = true;
+    }
+    var fitsInside = (box.x2 - box.x1) > m.w + 4 && (box.y2 - box.y1) > m.h + 4;
+    var dxs = [m.w/2 + 5, m.w/2 + 11, m.w/2 + 18, m.w/2 + 26];
+    var dys = [m.h/2 + 3, m.h/2 + 9, m.h/2 + 16, m.h/2 + 24];
+    var cands = [[0,0]];
+    [0,1,2,3].forEach(function(k){
+      cands.push([dxs[k],0],[-dxs[k],0],[0,dys[k]],[0,-dys[k]],
+                 [dxs[k],dys[k]],[-dxs[k],dys[k]],[dxs[k],-dys[k]],[-dxs[k],-dys[k]]);
+    });
+    for (var tier = 0; tier < (allowOutside ? 3 : 2); tier++){
+      for (var c = 0; c < cands.length; c++){
+        var cx = p.x + cands[c][0], cy = p.y + cands[c][1];
+        var r = {x:cx - m.w/2, y:cy - m.h/2, w:m.w, h:m.h};
+        if (!free(r)) continue;
+        if (tier === 0 && fitsInside && !clamped){
+          var ll = map.containerPointToLatLng([cx, cy]);
+          if (!pipRings(ll.lng, ll.lat, o.rec.p)) continue;
+        } else if (requireInside && tier > 0){
+          continue;
+        }
+        placed.push(r);
+        o.el.classList.remove('hide');
+        // 位移相对「marker 实际位置」，夹回可视区后也能把字拉进屏幕
+        o.span.style.marginLeft = (cx - p0.x) + 'px';
+        o.span.style.marginTop  = (cy - p0.y) + 'px';
+        return true;
+      }
+    }
+    o.el.classList.add('hide');
+    return false;
+  }
+
+  // 省名
+  PLABELS.map(function(o){ o.area = bboxArea(o.rec); return o; })
+    .sort(function(a,b){ return b.area - a.area; })
+    .forEach(function(o){
+      if (!showProv){ o.el.classList.add('hide'); return; }
+      // 省名优先级最高：放不下就缩一号再试，尽量不丢
+      if (!place(o, fsP, 0.14, true)) place(o, Math.max(9, fsP * 0.76), 0.12, true, false);
+    });
+
+  // 地级市名
+  Object.keys(CITY_LABELS).forEach(function(ad){
+    CITY_LABELS[ad].sort(function(a,b){ return bboxArea(b.rec) - bboxArea(a.rec); });
+  });
+  var cl = [];
+  Object.keys(CITY_LABELS).forEach(function(ad){ cl = cl.concat(CITY_LABELS[ad]); });
+  cl.forEach(function(o){
+    if (o.lv === 'dist'){
+      if (!showDist || z < 8.4){ o.el.classList.add('hide'); return; }
+      place(o, fsD, 0, false);
+      return;
+    }
+    if (!showCity || z < CITY_MIN){ o.el.classList.add('hide'); return; }
+    place(o, fsC, 0.02, false);
+  });
+
+  // 区县名
+  var dl = [];
+  Object.keys(DIST_LABELS).forEach(function(ad){ dl = dl.concat(DIST_LABELS[ad]); });
+  dl.forEach(function(o){
+    if (!showDist || z < 8.4){ o.el.classList.add('hide'); return; }
+    place(o, fsD, 0, z >= 10.2, z < 10.2);
+  });
+
+  // 站名避让：与省/市/区名或别的站名压在一起时，只保留图标（悬停出全名）
+  var resetB = document.querySelectorAll('.ticon b');
+  for (var ri = 0; ri < resetB.length; ri++) resetB[ri].style.display = '';
+  var rects = [];
+  var lbls = document.querySelectorAll('.plabel span,.clabel span,.dlabel span');
+  for (var li = 0; li < lbls.length; li++){
+    if (getComputedStyle(lbls[li]).opacity < 0.05) continue;
+    var lr = lbls[li].getBoundingClientRect();
+    if (lr.width) rects.push(lr);
+  }
+  var tlist = document.querySelectorAll('.ticon b');
+  for (var ti = 0; ti < tlist.length; ti++){
+    var tb = tlist[ti];
+    if (getComputedStyle(tb).display === 'none') continue;
+    var tr = tb.getBoundingClientRect();
+    if (!tr.width) continue;
+    var hit = false;
+    for (var tj = 0; tj < rects.length; tj++){
+      var pr = rects[tj];
+      if (!(tr.right < pr.left - 1 || tr.left > pr.right + 1 ||
+            tr.bottom < pr.top - 1 || tr.top > pr.bottom + 1)){ hit = true; break; }
+    }
+    if (hit) tb.style.display = 'none';
+    else rects.push(tr);
+  }
+
+  applyFocus(z);
+  autoHUD();
+}
+
+function applyFocus(z){
+  var keep = (z >= 6.4 && focusMode) ? (provinceAt(map.getCenter()) || null) : null;
+  NAMED.forEach(function(f){
+    var it = BY[f.n]; if (!it) return;
+    if (selected === f.n) return;
+    if (selected){ it.layer.setStyle(lightMode
+      ? {fillOpacity:.4, opacity:.75, color:'#a8b8c9', weight:1} : provStyle('dim')); return; }
+    if (keep && keep.n !== f.n) it.layer.setStyle(provStyle('dim'));
+    else it.layer.setStyle(provStyle('normal'));
+  });
+  PLABELS.forEach(function(o){
+    o.el.classList.toggle('dim', !!keep && keep.n !== o.rec.n && selected === null);
+  });
+}
+
+/* ================= 选中 / 信息卡 ================= */
+var card = document.getElementById('card');
+// 飞行时把重图层（市界/区县/站点/标签）临时藏起来：
+// 动画每帧都要重画所有矢量路径，594 条 path 是卡顿根源；省界只有 35 条，飞行途中留着指路足够。
+var progFlight = false, FLY_PANES = ['city', 'dist', 'trans'];
+function flightPanels(on){
+  FLY_PANES.forEach(function(k){
+    var pn = map.getPane(k); if (pn) pn.style.opacity = on ? 0 : '';
+  });
+  var lb = map.getPane('labels'); if (lb) lb.style.opacity = on ? 0 : '';
+}
+function flyTo(bounds, opts){
+  var o = {padding:[70,70]};
+  if (opts){ for (var k in opts) o[k] = opts[k]; }
+  progFlight = true;
+  flightPanels(true);
+  map.flyToBounds(bounds, o);
+}
+// 兼容旧调用名
+function jumpTo(bounds, opts){ flyTo(bounds, opts); }
+
+function select(name){
+  selected = name;
+  var f = BY[name].rec;
+  var rail = 0, air = 0, airMain = 0;
+  TP.forEach(function(p){
+    if (!pipRings(p.lng, p.lat, f.p)) return;
+    if (p.t === 's') rail++;
+    else { air++; if (p.iata) airMain++; }
+  });
+  document.getElementById('cName').textContent = f.n;
+  document.getElementById('cSub').textContent = (f.cap ? f.cap + ' · ' : '') + '省级行政区';
+  document.getElementById('cCap').textContent = f.cap || '—';
+  document.getElementById('cNum').textContent = f.cn ? (f.cn + ' 个') : '—';
+  document.getElementById('cAd').textContent = f.ad;
+  document.getElementById('cRail').textContent = rail + ' 个';
+  document.getElementById('cAir').textContent = air + ' 个';
+  card.classList.add('on');
+  showHUD(f, false);
+  flyTo(BY[name].layer.getBounds(), {padding:[70,70], maxZoom:7.2, duration:.62});
+  BY[name].layer.setStyle(lightMode
+    ? {fillOpacity:.75, opacity:1, weight:2.2, color:'#12405f'} : {fillOpacity:.5, opacity:1, weight:2, color:'#f0f7ff'});
+  BY[name].layer.bringToFront();
+  PLABELS.forEach(function(o){ if (o.rec.n === name){ o.el.classList.remove('hide','dim','hot'); } });
+}
+function deselect(){
+  selected = null;
+  card.classList.remove('on');
+  PLABELS.forEach(function(o){ o.el.classList.remove('dim'); });
+  layout();
+  autoHUD();
+}
+document.getElementById('cx').onclick = deselect;
+document.getElementById('cZoom').onclick = function(){
+  if (!selected) return;
+  flyTo(BY[selected].layer.getBounds(), {padding:[60,60], maxZoom:7.6, duration:.62});
+};
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') deselect(); });
+
+/* ================= 路线导出 / 导入 ================= */
+function xmlEsc(s){
+  return String(s).replace(/[<>&"']/g, function(c){
+    return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c];
+  });
+}
+function dlFile(name, mime, text){
+  var blob = new Blob([text], {type: mime});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+// 有正在编辑的点就导当前这条，否则导全部已保存路线
+function exportSet(){
+  if (rPts.length >= 2) return [{n:(rName.value || '').trim() || '当前路线', pts:rPts.map(function(p){ return [p[0], p[1]]; })}];
+  return saved.map(function(rt){ return {n:rt.name, pts:rt.pts.map(function(p){ return [p[0], p[1]]; })}; });
+}
+function toGPX(list){
+  var out = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="中国地图" xmlns="http://www.topografix.com/GPX/1/1">\n';
+  list.forEach(function(r){
+    out += '  <trk><name>' + xmlEsc(r.n) + '</name><trkseg>\n';
+    r.pts.forEach(function(p){
+      out += '    <trkpt lat="' + p[1].toFixed(6) + '" lon="' + p[0].toFixed(6) + '"></trkpt>\n';
+    });
+    out += '  </trkseg></trk>\n';
+  });
+  return out + '</gpx>\n';
+}
+function toKML(list){
+  var out = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>\n';
+  list.forEach(function(r){
+    out += '  <Placemark><name>' + xmlEsc(r.n) + '</name>\n    <LineString><tessellate>1</tessellate><coordinates>\n';
+    out += r.pts.map(function(p){ return p[0].toFixed(6) + ',' + p[1].toFixed(6) + ',0'; }).join(' ');
+    out += '\n    </coordinates></LineString></Placemark>\n';
+  });
+  return out + '</Document>\n</kml>\n';
+}
+function toGeoJSON(list){
+  return JSON.stringify({
+    type:'FeatureCollection',
+    features:list.map(function(r){
+      return {type:'Feature', properties:{name:r.n, km:Math.round(routeKm(r.pts))},
+        geometry:{type:'LineString', coordinates:r.pts.map(function(p){ return [p[0], p[1]]; })}};
+    })
+  }, null, 1);
+}
+function doExport(kind){
+  var list = exportSet();
+  if (!list.length){ alert('还没有可导出的路线：先在地图上点几个点，或保存一条路线。'); return; }
+  var stamp = new Date().toISOString().slice(0, 10);
+  var base = '旅游路线-' + stamp;
+  if (kind === 'gpx') dlFile(base + '.gpx', 'application/gpx+xml', toGPX(list));
+  else if (kind === 'kml') dlFile(base + '.kml', 'application/vnd.google-earth.kml+xml', toKML(list));
+  else dlFile(base + '.geojson', 'application/geo+json', toGeoJSON(list));
+}
+
+// ---- 导入 ----
+function readTrack(el, tag){
+  var out = [];
+  el.querySelectorAll(tag).forEach(function(n){
+    var la = parseFloat(n.getAttribute('lat')), lo = parseFloat(n.getAttribute('lon'));
+    if (isFinite(la) && isFinite(lo)) out.push([lo, la]);
+  });
+  return out;
+}
+function fromGPX(doc){
+  var res = [];
+  doc.querySelectorAll('trk').forEach(function(trk){
+    var pts = readTrack(trk, 'trkpt');
+    if (pts.length > 1) res.push({n:(trk.querySelector('name') || {}).textContent || '导入路线', pts:pts});
+  });
+  doc.querySelectorAll('rte').forEach(function(rte){
+    var pts = readTrack(rte, 'rtept');
+    if (pts.length > 1) res.push({n:(rte.querySelector('name') || {}).textContent || '导入路线', pts:pts});
+  });
+  return res;
+}
+function fromKML(doc){
+  var res = [];
+  doc.querySelectorAll('Placemark').forEach(function(pm){
+    var nmEl = pm.querySelector('name');
+    var nm = (nmEl && nmEl.textContent || '').trim() || '导入路线';
+    var coords = pm.querySelectorAll('LineString coordinates, gx\\:Track, Track');
+    var pts = [];
+    pm.querySelectorAll('LineString coordinates').forEach(function(c){
+      c.textContent.trim().split(/\s+/).forEach(function(t){
+        var a = t.split(',');
+        var lo = parseFloat(a[0]), la = parseFloat(a[1]);
+        if (isFinite(la) && isFinite(lo)) pts.push([lo, la]);
+      });
+    });
+    // gx:Track 的时间戳格式：<gx:coord>lon lat alt</gx:coord>
+    pm.querySelectorAll('coord').forEach(function(c){
+      var a = c.textContent.trim().split(/\s+/);
+      var lo = parseFloat(a[0]), la = parseFloat(a[1]);
+      if (isFinite(la) && isFinite(lo)) pts.push([lo, la]);
+    });
+    if (pts.length > 1) res.push({n:nm, pts:pts});
+  });
+  return res;
+}
+function fromGeoJSON(obj){
+  var res = [];
+  function walk(g){
+    if (!g) return;
+    if (g.type === 'FeatureCollection'){ (g.features || []).forEach(walk); return; }
+    if (g.type === 'Feature'){ walk(g.geometry); return; }
+    if (g.type === 'LineString' && g.coordinates && g.coordinates.length > 1){
+      res.push({n:'导入路线 ' + (res.length + 1), pts:g.coordinates.map(function(c){ return [c[0], c[1]]; })});
+    } else if (g.type === 'MultiLineString'){
+      (g.coordinates || []).forEach(function(line){
+        if (line.length > 1) res.push({n:'导入路线 ' + (res.length + 1), pts:line.map(function(c){ return [c[0], c[1]]; })});
+      });
+    }
+  }
+  walk(obj);
+  return res;
+}
+function parseTrackFile(text, fname){
+  var lower = (fname || '').toLowerCase();
+  if (lower.indexOf('json') >= 0 || /^\s*\{/.test(text)){
+    try { return fromGeoJSON(JSON.parse(text)); } catch(e){}
+  }
+  var doc = new DOMParser().parseFromString(text, 'text/xml');
+  if (doc.querySelector('parsererror')) return [];
+  if (doc.querySelector('gpx')) return fromGPX(doc);
+  if (doc.querySelector('kml')) return fromKML(doc);
+  return [];
+}
+function importRoutes(list){
+  if (!list.length) return 0;
+  list.forEach(function(r){
+    var km = routeKm(r.pts);
+    saved.push({id:'r' + Date.now() + Math.floor(Math.random() * 999), name:r.n || '导入路线',
+      pts:r.pts, km:km, color:PALETTE[saved.length % PALETTE.length]});
+  });
+  saveStore(); renderSaved();
+  var bb = L.latLngBounds(llOf(list[0].pts));
+  list.forEach(function(r){ bb.extend(L.latLngBounds(llOf(r.pts))); });
+  flyTo(bb, {padding:[60,60], duration:.6});
+  return list.length;
+}
+document.getElementById('rExpGpx').onclick = function(){ doExport('gpx'); };
+document.getElementById('rExpGeo').onclick = function(){ doExport('geojson'); };
+document.getElementById('rExpKml').onclick = function(){ doExport('kml'); };
+document.getElementById('rImp').onclick = function(){ document.getElementById('rFile').click(); };
+document.getElementById('rFile').onchange = function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var list = parseTrackFile(String(fr.result), f.name);
+    if (!list.length){ alert('这个文件里没找到能用的轨迹（需要 GPX / KML / GeoJSON 的线状轨迹）。'); return; }
+    var n = importRoutes(list);
+    alert('导入 ' + n + ' 条路线。');
+  };
+  fr.readAsText(f);
+  e.target.value = '';
+};
+
+/* ================= 收藏点 ================= */
+var FAV_KEY = 'cnmap.favs.v1', FAVS = [], favMode = false, FIDX = [];
+var favGroup = L.layerGroup().addTo(map);
+try { FAVS = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch(e){ FAVS = []; }
+if (!Array.isArray(FAVS)) FAVS = [];
+
+function saveFavs(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(FAVS)); } catch(e){} }
+function goFav(f){
+  var d = 0.02;
+  flyTo(L.latLngBounds([[f.lat - d, f.lng - d], [f.lat + d, f.lng + d]]),
+        {padding:[140,140], maxZoom:11.5, duration:.6});
+  flashPoint(f.lat, f.lng);
+}
+function renderFavs(){
+  favGroup.clearLayers();
+  FIDX.length = 0;
+  var box = document.getElementById('fList');
+  box.innerHTML = '';
+  FAVS.forEach(function(f){
+    FIDX.push({t:'f', f:f, k:f.n.toLowerCase(), label:f.n, sub:'收藏点'});
+    L.marker([f.lat, f.lng], {
+      pane:'labels', interactive:false, keyboard:false,
+      icon: L.divIcon({className:'favpin', html:'<b></b><span>' + f.n + '</span>', iconSize:[0,0]})
+    }).addTo(favGroup);
+    var row = document.createElement('div');
+    row.className = 'ri';
+    row.innerHTML = '<u style="background:#ffd479"></u><span></span><em>' +
+      f.lat.toFixed(2) + ', ' + f.lng.toFixed(2) + '</em><i class="del">×</i>';
+    row.querySelector('span').textContent = f.n;
+    row.title = f.n + ' · ' + f.lat.toFixed(4) + ', ' + f.lng.toFixed(4);
+    row.onclick = function(e){
+      if (e.target.className === 'del'){
+        FAVS = FAVS.filter(function(x){ return x.id !== f.id; });
+        saveFavs(); renderFavs(); return;
+      }
+      goFav(f);
+    };
+    box.appendChild(row);
+  });
+  document.getElementById('fStat').textContent = FAVS.length
+    ? ('共 ' + FAVS.length + ' 个 · 点一下飞过去')
+    : '点“＋ 标记”后在地图上点一下';
+}
+function addFav(lat, lng){
+  var el = document.getElementById('fName');
+  var nm = ((el && el.value) || '').trim();
+  if (!nm) nm = '收藏点 ' + (FAVS.length + 1);
+  if (el) el.value = '';
+  FAVS.push({id:'f' + Date.now() + Math.floor(Math.random() * 999), n:nm, lat:lat, lng:lng});
+  saveFavs(); renderFavs();
+}
+document.getElementById('fAdd').onclick = function(){
+  favMode = !favMode;
+  this.classList.toggle('on', favMode);
+  this.textContent = favMode ? '结束标记' : '＋ 标记';
+  document.getElementById('map').style.cursor = favMode ? 'crosshair' : '';
+  if (favMode) setDrawing(false);
+  document.getElementById('fStat').textContent = favMode
+    ? '在地图上点一下，落一个收藏点' : (FAVS.length ? '共 ' + FAVS.length + ' 个 · 点一下飞过去' : '点“＋ 标记”后在地图上点一下');
+};
+
+/* 搜索命中后的脉冲圈 */
+var flashLayer = null;
+function flashPoint(lat, lng){
+  if (flashLayer){ map.removeLayer(flashLayer); flashLayer = null; }
+  flashLayer = L.marker([lat, lng], {
+    pane:'labels', interactive:false, keyboard:false,
+    icon: L.divIcon({className:'flash', html:'', iconSize:[0,0]})
+  }).addTo(map);
+  setTimeout(function(){
+    if (flashLayer){ map.removeLayer(flashLayer); flashLayer = null; }
+  }, 2400);
+}
+renderFavs();
+
+/* ================= 搜索（省 / 省会 / 火车站 / 机场 / 收藏点） ================= */
+var qEl = document.getElementById('q'), sugEl = document.getElementById('sug');
+var IDX = NAMED.map(function(f){
+  return {t:'p', f:f, k:(f.n + f.sn + f.cap).toLowerCase(), label:f.n, sub:(f.cap || '')};
+});
+var SIDX = TP.map(function(p){
+  return {t:'s', p:p, k:(p.n + (p.iata ? ' ' + p.iata : '')).toLowerCase(),
+          label:p.n, sub:(p.t === 'a' ? '机场' : '火车站') + (p.iata ? ' · ' + p.iata : '')};
+});
+var actIdx = -1;
+
+function goStation(p){
+  var d = 0.012;
+  flyTo(L.latLngBounds([[p.lat - d, p.lng - d], [p.lat + d, p.lng + d]]),
+        {padding:[160,160], maxZoom:12.2, duration:.6});
+  flashPoint(p.lat, p.lng);
+}
+
+function renderSug(v){
+  var s = (v || '').trim().toLowerCase();
+  sugEl.innerHTML = ''; actIdx = -1;
+  if (!s){ sugEl.classList.remove('on'); return; }
+  var rank = function(arr){
+    return arr.sort(function(a, b){
+      return (a.k.indexOf(s) === 0 ? 0 : 1) - (b.k.indexOf(s) === 0 ? 0 : 1);
+    });
+  };
+  var prov = rank(IDX.filter(function(o){ return o.k.indexOf(s) !== -1; })).slice(0, 4);
+  var stn  = rank(SIDX.filter(function(o){ return o.k.indexOf(s) !== -1; })).slice(0, 6);
+  var fav  = rank(FIDX.filter(function(o){ return o.k.indexOf(s) !== -1; })).slice(0, 3);
+  var hits = prov.concat(fav).concat(stn);
+  if (!hits.length){
+    var none = document.createElement('div');
+    none.className = 'none';
+    none.textContent = '没有匹配的省 / 市 / 站';
+    sugEl.appendChild(none); sugEl.classList.add('on');
+    return;
+  }
+  hits.forEach(function(o){
+    var d = document.createElement('div');
+    d.innerHTML = '<em style="font-style:normal">' + o.label + '</em><span>' + o.sub + '</span>';
+    d.onclick = function(){
+      sugEl.classList.remove('on'); qEl.value = o.label;
+      if (o.t === 'p') select(o.f.n);
+      else if (o.t === 's') goStation(o.p);
+      else goFav(o.f);
+    };
+    sugEl.appendChild(d);
+  });
+  sugEl.classList.add('on');
+}
+qEl.addEventListener('input', function(){ renderSug(qEl.value); });
+qEl.addEventListener('keydown', function(e){
+  var items = sugEl.querySelectorAll('div');
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    if (!items.length) return;
+    actIdx = (actIdx + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach(function(el, i){ el.classList.toggle('act', i === actIdx); });
+  } else if (e.key === 'Enter'){
+    if (actIdx >= 0 && items[actIdx]) items[actIdx].click();
+    else if (items[0]) items[0].click();
+  } else if (e.key === 'Escape'){ sugEl.classList.remove('on'); qEl.blur(); }
+});
+document.addEventListener('click', function(e){ if (!e.target.closest('.searchwrap')) sugEl.classList.remove('on'); });
+
+/* ================= 导出当前视野为 PNG ================= */
+var SHOT_PANES = ['glow','prov','dist','city','nine','route'];   // 不含 trans：站点图标在截图里太密
+var SHOT_STATIONS = false;   // 想连站点一起导出就改 true
+function paneSVG(k){
+  var pane = map.getPane(k); if (!pane) return null;
+  if (pane.style.display === 'none') return null;
+  var svg = pane.querySelector('svg'); if (!svg) return null;
+  var c = svg.cloneNode(true);
+  c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  // 根节点上的 translate3d 是 Leaflet 的平移，和 viewBox 偏移重复；导出时去掉，改由绘制时按 viewBox 平移
+  c.removeAttribute('style');
+  // 注意：Leaflet 的 svg 带 viewBox 偏移 + 同值 translate，二者互相抵消；
+  // 所以保留原始 viewBox/尺寸，画的时候按 viewBox 原点平移即可，别去改宽高。
+  return new XMLSerializer().serializeToString(c);
+}
+function svgToImage(str){
+  return new Promise(function(res){
+    var img = new Image();
+    img.onload = function(){ res(img); };
+    img.onerror = function(){ res(null); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(str);
+  });
+}
+function drawStation(ctx, el, ox, oy){
+  var r = el.getBoundingClientRect();
+  if (r.width < 1) return;
+  var x = r.left - ox, y = r.top - oy;
+  var isAir = el.querySelector('svg') && el.className.indexOf('air') !== -1;
+  if (isAir){
+    ctx.fillStyle = 'rgba(12,34,52,.95)';
+    ctx.strokeStyle = '#6ec8ff'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.rect(x, y, r.width, r.height); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.fillStyle = 'rgba(46,26,8,.95)';
+    ctx.strokeStyle = '#e8b068'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(x + r.width/2, y + r.height/2, r.width/2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+  var b = el.querySelector('b');
+  if (b && b.style.display !== 'none' && b.textContent){
+    var cs = getComputedStyle(b);
+    ctx.font = (cs.fontWeight || '400') + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = lightMode ? '#1d2b3d' : (cs.color || '#cfe0f7');
+    var br = b.getBoundingClientRect();
+    ctx.fillText(b.textContent, br.left - ox, br.top - oy + br.height/2);
+  }
+}
+async function exportMapPNG(){
+  var sz = map.getSize(), scale = 2;
+  var cv = document.createElement('canvas');
+  cv.width = sz.x * scale; cv.height = sz.y * scale;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = lightMode ? '#f6f9fd' : '#070d17';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.scale(scale, scale);
+
+  function vbOf(str){
+    var m = /viewBox="([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)"/.exec(str);
+    return m ? {x:parseFloat(m[1]), y:parseFloat(m[2]), w:parseFloat(m[3]), h:parseFloat(m[4])} : null;
+  }
+  for (var i = 0; i < SHOT_PANES.length; i++){
+    var str = paneSVG(SHOT_PANES[i]);
+    if (!str) continue;
+    var img = await svgToImage(str);
+    if (!img) continue;
+    var vb = vbOf(str);
+    if (vb) ctx.drawImage(img, vb.x, vb.y, vb.w, vb.h);
+    else ctx.drawImage(img, 0, 0, sz.x, sz.y);
+  }
+
+  var mr = map.getContainer().getBoundingClientRect();
+  if (SHOT_STATIONS)
+    document.querySelectorAll('.ticon').forEach(function(el){ drawStation(ctx, el, mr.left, mr.top); });
+  document.querySelectorAll('.plabel, .clabel, .dlabel').forEach(function(el){
+    if (el.classList.contains('hide')) return;
+    var sp = el.querySelector('span');
+    if (!sp || !sp.textContent || el.style.display === 'none') return;
+    var r = sp.getBoundingClientRect();
+    if (r.width < 1) return;
+    var cs = getComputedStyle(sp);
+    ctx.font = (cs.fontWeight || '600') + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = lightMode ? '#16233a' : (cs.color || '#e6f0ff');
+    ctx.fillText(sp.textContent, r.left - mr.left + r.width/2, r.top - mr.top + r.height/2);
+  });
+  document.querySelectorAll('.favpin span').forEach(function(sp){
+    var r = sp.getBoundingClientRect();
+    if (r.width < 1) return;
+    ctx.font = '600 10px "Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = lightMode ? '#7a5a12' : '#ffe9b8';
+    ctx.fillText(sp.textContent, r.left - mr.left, r.top - mr.top + r.height/2);
+  });
+
+  // 右下角注记
+  var z = map.getZoom();
+  var txt = '中国地图 · ' + new Date().toLocaleDateString('zh-CN') + ' · 比例 z' + z.toFixed(1);
+  ctx.font = '11px "Microsoft YaHei",sans-serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = lightMode ? 'rgba(30,45,70,.55)' : 'rgba(190,215,245,.55)';
+  ctx.fillText(txt, sz.x - 14, sz.y - 12);
+
+  cv.toBlob(function(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '中国地图-' + new Date().toISOString().slice(0, 10) + '.png';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 600);
+  }, 'image/png');
+}
+document.getElementById('zshot').onclick = function(){ exportMapPNG(); };
+
+/* ================= 浅色 / 打印主题 ================= */
+var lightMode = false;
+function lighten(hex, t){
+  if (!hex || hex[0] !== '#') return hex;
+  var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function applyTheme(on){
+  lightMode = on;
+  document.body.classList.toggle('light', on);
+  NAMED.forEach(function(f){
+    var o = BY[f.n]; if (!o || !o.layer) return;
+    var L1 = o.layer, glow = o.glow;
+    if (on){
+      if (!L1._dark) L1._dark = L1.options.fillColor;
+      L1.setStyle(Object.assign({}, provStyle('normal'),
+        {fillColor: lighten(L1._dark || '#dfe8f4', .66), fillOpacity:1}));
+      if (glow) glow.setStyle({opacity:0, weight:0, fillOpacity:0});
+      if (o.nineGlow) o.nineGlow.setStyle({opacity:0});
+    } else {
+      L1.setStyle(Object.assign({}, provStyle('normal'),
+        {fillColor: L1._dark || L1.options.fillColor, fillOpacity:.28}));
+    }
+  });
+  // 深色描边在浅色底上没有意义，整层藏掉；九段线换成深蓝
+  map.getPane('glow').style.display = on ? 'none' : '';
+  map.eachLayer(function(l){
+    if (l instanceof L.Polyline && l.options.pane === 'nine')
+      l.setStyle({color: on ? '#3f5f86' : '#5c86b8', weight: on ? 1.2 : 1.1, opacity: on ? .85 : .55});
+  });
+  // 南海诸岛插图：深色底换成浅色
+  try {
+    inset.eachLayer(function(l){
+      if (!(l instanceof L.Polygon)) return;
+      if (l.options.dashArray) l.setStyle({color: on ? '#5f7d9e' : '#a9cdf5', weight: on ? 1.2 : 1.3});
+      else l.setStyle({color: on ? '#54749b' : '#cfe2ff',
+        fillColor: on ? '#e4edf8' : '#7fb0ff', fillOpacity: on ? .92 : .26, weight: on ? 1 : 1});
+    });
+  } catch(e){}
+  // 市界 / 区县界
+  cityGroup.eachLayer(function(l){ l.setStyle(cityEdgeStyle()); });
+  distGroup.eachLayer(function(l){ l.setStyle(distEdgeStyle()); });
+  layout();
+}
+document.getElementById('zlight').onclick = function(){
+  applyTheme(!lightMode);
+  this.classList.toggle('on', lightMode);
+  this.title = lightMode ? '回到深色主题' : '浅色 / 打印模式（Ctrl+P 可印 A3）';
+};
+
+/* ================= 控件 ================= */
+document.getElementById('zi').onclick = function(){ map.zoomIn(0.5); };
+document.getElementById('zo').onclick = function(){ map.zoomOut(0.5); };
+document.getElementById('zr').onclick = function(){ deselect(); flyTo(BOUNDS, {padding:[8,8], duration:.62}); };
+document.getElementById('phd').onclick = function(){ document.getElementById('panel').classList.toggle('min'); };
+document.getElementById('tProv').onchange = function(e){ showProv = e.target.checked; layout(); };
+document.getElementById('tCity').onchange = function(e){ showCity = e.target.checked; applyZoomLayers(); refreshGeo(); layout(); };
+document.getElementById('tDist').onchange = function(e){ showDist = e.target.checked; applyZoomLayers(); refreshGeo(); layout(); };
+document.getElementById('tRail').onchange = function(e){ showRail = e.target.checked; refreshTransport(); };
+document.getElementById('tAir').onchange = function(e){ showAir = e.target.checked; refreshTransport(); };
+document.getElementById('tFocus').onchange = function(e){ focusMode = e.target.checked; layout(); };
+document.getElementById('tInset').onchange = function(e){
+  document.getElementById('insetwrap').classList.toggle('off', !e.target.checked);
+  setTimeout(function(){ inset.invalidateSize(); }, 200);
+};
+L.control.scale({imperial:false, position:'bottomleft', maxWidth:110}).addTo(map);
+
+/* ================= 南海诸岛插图 ================= */
+var inset = L.map('inset', {
+  zoomControl:false, attributionControl:false, dragging:false, touchZoom:false,
+  scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false, keyboard:false,
+  zoomSnap:0.1, minZoom:1, maxZoom:6, zoomAnimation:false
+});
+inset.fitBounds([[3.4,107.5],[23.2,122.6]], {animate:false});
+var IB = inset.getBounds();
+NAMED.forEach(function(f){
+  if (!bboxOf(f).intersects(IB)) return;
+  L.polygon(ringsOf(f), {
+    color:'#cfe2ff', weight:1, opacity:.85, fillColor:'#7fb0ff', fillOpacity:.26, interactive:false
+  }).addTo(inset);
+});
+JD.forEach(function(f){
+  ringsOf(f).forEach(function(r){
+    L.polygon(r, {color:'#a9cdf5', weight:1.3, opacity:.95, fill:false, dashArray:'5 5', interactive:false}).addTo(inset);
+  });
+});
+
+/* ================= 事件 ================= */
+var rafPending = false;
+function schedule(){
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(function(){
+    rafPending = false;
+    applyZoomLayers();
+    refreshGeo();
+    refreshTransport();
+    layout();
+    if (cityMode){
+      var bk = Math.floor(map.getZoom() * 2);
+      if (bk !== cityBucket){ cityBucket = bk; refreshCityPoi(); }
+      else togglePoiNames(map.getZoom());
+    }
+  });
+}
+map.on('moveend zoomend', schedule);
+// 缩放动画期间先把标签层藏起来，避免上百个标签逐帧重排造成的抖动
+map.on('zoomstart', function(){ var p = map.getPane('labels'); if (p) p.style.opacity = 0; });
+map.on('zoomend', function(){
+  var p = map.getPane('labels'); if (p) p.style.opacity = '';
+  if (progFlight){
+    progFlight = false;
+    // 落地帧要建新的市界/区县路径，把它推到动画最后一帧之后，避免片尾顿一下
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ flightPanels(false); }); });
+  }
+});
+map.on('zoom', function(){ document.documentElement.style.setProperty('--fs', fontPx() + 'px'); });
+map.on('click', function(){ if (!drawing && selected) deselect(); });
+window.addEventListener('resize', function(){ map.invalidateSize(); inset.invalidateSize(); schedule(); });
+
+/* ================= 启动 ================= */
+window.__map = map; window.__BY = BY; window.__NAMED = NAMED;
+window.__relayout = layout; window.__refresh = schedule; window.__TP = TP;
+window.__openCity = openCity; window.__closeCity = closeCity;
+window.__dbg = {toGPX:toGPX, toKML:toKML, toGeoJSON:toGeoJSON, exportSet:exportSet,
+  parseTrackFile:parseTrackFile, importRoutes:importRoutes, exportMapPNG:exportMapPNG,
+  applyTheme:applyTheme, addFav:addFav, favs:function(){return FAVS;},
+  routes:function(){return saved;}, applyThemeState:function(){return lightMode;}};
+
+applyZoomLayers();
+refreshGeo();
+renderSaved();
+refreshTransport();
+layout();
+setTimeout(schedule, 300);
+})();
+</script>
+</body>
+</html>

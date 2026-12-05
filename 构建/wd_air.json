@@ -1,0 +1,6593 @@
+{
+  "head" : {
+    "vars" : [ "s", "sLabel", "coord", "iata" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965083"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.538333333 38.965555555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DLC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "大连周水子国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q986556"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(99.168333333 25.053333333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BSD"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "保山云瑞机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q991730"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.025 23.738333333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LNJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "临沧博尚机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000018"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.737222222 26.8575)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JGS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "吉安井冈山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000025"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.64 28.9189)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CGD"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "常德桃花源机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1002604"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.801111111 29.476944444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JIU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "九江庐山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006478"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(80.291666666 41.2625)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AKU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿克苏红旗坡机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006900"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.42055556 52.92111111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "OHE"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "漠河機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1013770"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(98.533083333 24.404388888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LUM"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "德宏芒市国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014250"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.798519444 26.542313888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "PZI"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "攀枝花保安营机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014270"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.899444444 28.965833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JUZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "衢州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014276"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.428611111 28.562222222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HYN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "台州路桥机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014302"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.325 23.555833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WNH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "文山砚山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1015291"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.391111111 28.852777777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "泸州蓝田机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1017617"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.039616666 35.116666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YCU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "运城盐湖国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1018047"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.825 49.205)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HLD"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "呼伦贝尔海拉尔机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1018053"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.964 43.9167)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XIL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "锡林浩特机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1018059"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.2 43.5569)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TGO"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "通辽机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1018774"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.118 36.6467)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WEF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "潍坊机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1018789"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.481944444 40.060277777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DAT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "大同云冈国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1019286"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.931111111 32.708055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "安康五里铺机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1019297"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.308888888 27.883333333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TEN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "铜仁凤凰机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1019317"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.154444444 37.572777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZHY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "中卫沙坡头机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1055073"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(97.0382 32.8387)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YUS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "玉树巴塘机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1060852"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.50589 23.55297)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SWA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "揭阳潮汕国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1082907"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.218 36.0761)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GYU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "固原六盘山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1083293"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(89.306944444 29.351666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "RKZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "日喀則和平機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1085370"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.34666667 35.29277778)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "济宁曲阜机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1108990"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.09833333 43.42666667)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ERL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "二连浩特赛乌苏国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1119549"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.318333333 25.651111111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DLU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "大理凤仪机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1134280"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.443333333 29.103055555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DYG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "张家界荷花国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1139165"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.252777777 29.73)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TXN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "黄山屯溪机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1143116"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.458888888 19.934722222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HAK"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "海口美兰国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1144167"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(123.483611111 41.64)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHE"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "沈阳桃仙国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1154516"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(94.800277777 40.163611111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DNH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "敦煌莫高国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1156786"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(126.250327777 45.623402777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HRB"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "哈尔滨太平国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1156790"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.374444444 36.266111111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "青島流亭國際機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1192247"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.228888888 37.186944444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WEH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "威海大水泊国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1192253"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(129.451111111 42.882777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YNJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "延吉朝阳川机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1197677"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.685277777 43.996111111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CGQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长春龙嘉国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1197688"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.039166666 25.218055555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KWL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "桂林兩江國際機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1197691"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.434444444 30.229444444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HGH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "杭州萧山国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1200842"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.387778 39.7825)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NAY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "北京南苑机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1209229"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(129.568888888 44.524166666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "MDG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "牡丹江海浪机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1266681"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(88.084444444 47.750361111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AAT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿勒泰机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1330618"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.220833333 28.196666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CSX"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长沙黄花国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1350630"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.663333333 25.935)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FOC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "福州长乐国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1371636"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.92916667 25.10194444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KMG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "昆明长水国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1375451"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.9 28.865)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KHN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南昌昌北国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1378003"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.216111111 36.857222222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TNA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "济南遥墙国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1883124"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.081 22.4364)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "石崗機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11062064"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.31932778 23.14064722)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "广州天河机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11103347"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.475 26.361389)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "東引機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7635312"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.5716667 26.36583333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "遂川机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7850398"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.5655556 25.03805556)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "楚雄機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8070508"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.8286111 25.59222222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "沾益机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29635682"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(123.4374 41.87007)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "沈阳北陵机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29635996"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(124.29314 43.15849)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "四平机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29638460"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.701251 40.581204)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "兴城机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XEN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29638467"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.758 24.1492)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xingning Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11608567"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.60136111 22.71116667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "罗定机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15269244"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.45694444 28.96888889)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pungchacheng Airfield"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15642624"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(77.0403 38.2258)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "莎車機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "QSZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16258278"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(88.012 38.973)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "若羌楼兰机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "RQA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16259133"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.001 42.0156)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "额济纳旗桃来机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "EJN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17038405"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(90.2475 42.911666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鄯善机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SXJ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35266980"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.93779 48.57615)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "新巴爾虎右旗寶格德機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XRQ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28127825"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(85.46555556 38.23361111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "且末玉都机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "IQM"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28417734"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.813 37.8089)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "蓬莱沙河口机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2901996"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.912 47.3106)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿尔山伊尔施机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIE"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5091362"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.79916667 24.84333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "呈贡机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6487880"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.75972222 27.0)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laohwangping Airfield"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48796330"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.05536 30.25178)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武汉汉南通用机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WHN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65052272"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.88809 36.03712)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "兰州东岗机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56755048"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.107694 28.700972)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南昌瑶湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q88963799"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.591667 37.913056)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shijiazhuang Luancheng Airport"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LCT"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104903190"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.283333333 23.116666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taishatau Aerodrome"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104906994"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.316666666 30.7)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ichang Airfield"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105102676"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.433333333 30.55)"
+      },
+      "sLabel" : {
+        "type" : "literal",
+        "value" : "Q105102676"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZMY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113994365"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.1364 29.2413)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "吕蒙机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637728"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.0775 25.9608)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "赣州瑞金机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JRJ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637751"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.744166666 35.646944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "济宁大安机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JNG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124326617"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.3919983 36.1591988)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "青岛沧口机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36420"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.805278 31.143333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "上海浦东国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "PVG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44868"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.298786111 23.392436111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "广州白云国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CAN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139269872"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.77616 46.12828)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zhaodong Beidahuang General Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2875651"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.19 22.3802)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "沙田機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2875838"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.685277777 32.854166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "九寨黄龙机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JZH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2876001"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.357777777 21.2175)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "湛江机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZHA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900666"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.68055556 30.70666667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "嘉兴南湖机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JNH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2901204"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(131.194166666 45.2925)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鸡西兴凯湖机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JXA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2901224"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.95916667 23.71944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "百色巴马机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AEB"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1431445"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.9641 31.9894)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "合肥新桥国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HFE"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1431641"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.734722222 30.1575)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "甘孜康定机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KGT"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1431877"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.245833333 26.679166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "丽江三义国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LJG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432172"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(80.044327777 32.114202777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿里昆莎机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NGQ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1433107"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(98.485136 24.940149)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "腾冲驼峰机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TCZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1579838"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(99.677333333 27.793333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "迪庆香格里拉机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DIG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1655239"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.293888888 21.539444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "北海福成机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BHY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1655469"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(97.26861111 37.125)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "德令哈机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HXD"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63550"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.784444444 37.510277777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "东营胜利机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DOY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63975"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.435 41.53805556)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "朝阳机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CHG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81319"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.348 38.5419)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "金昌金川机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JIC"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81362"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.675 38.801944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "张掖甘州机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YZY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141677"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.751388888 34.446944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "西安咸阳国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XIY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q177216"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.127777777 24.544166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "厦门高崎国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XMN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387560"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.948333 30.58)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "成都双流国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CTU"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q421811"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.336389 31.198056)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "上海虹桥国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q498954"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.362222222 29.934166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "舟山普陀山国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HSN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q531800"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(97.108611111 30.553611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "昌都邦達機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BPX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q559107"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.861944444 31.742222222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南京禄口国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NKG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q576468"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.829166666 29.5175)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "黔江武陵山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JIQ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q597902"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.30138889 27.30027778)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "畢節飛雄機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BFJ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q601091"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.21739 30.77484)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武漢天河國際機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WUH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q607086"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.32 32.8475)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "蚌埠仁和集机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BFU"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q615458"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(94.335277777 29.303333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "林芝米林机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LZY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652429"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.1041 24.2666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "梅州梅县机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "MXZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q684964"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.412272222 18.302897222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "三亞鳳凰國際機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SYX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q716323"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.851944444 27.911944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "温州龙湾国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WNZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q774669"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.346111111 39.124444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "天津滨海国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TSN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q786209"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(90.911944444 29.297777777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "拉萨贡嘎国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LXA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q788417"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.641666666 29.719166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "重庆江北国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CKG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q795096"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.33805556 31.63361111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "神農架紅坪機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HPG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q795368"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.90777778 32.59166667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "十堰武當山機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WDS"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842297"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.810833333 22.639444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "深圳宝安国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SZX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q860300"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.975555555 32.070833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南通兴东国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NTG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1708305"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.072488 41.121942)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "承德机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CDE"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1708704"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.0602148 29.3166381)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "稻城亞丁機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DCY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1708725"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.1369 46.7479)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "大庆萨尔图机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DQA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1708732"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.84361 42.16556)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "赤峰玉龙机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CIF"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1708821"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(124.286916666 40.02575)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "丹东浪头机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DDG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1837451"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.77603 31.919276)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "常州奔牛机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CZX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1837460"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.66694444 39.26638889)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长海大长山岛机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CNI"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1837615"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(127.605 42.065)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长白山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NBS"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930670"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.996666666 40.559722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "包头东河国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BAV"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930801"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.746388888 25.674166666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "龙岩冠豸山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LCX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930812"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.602777777 35.799722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "庆阳机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "IQN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1934556"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.555277777 34.059055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "徐州观音机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XUZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937357"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.803333333 39.791944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "乌海机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WUA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937403"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(98.338333333 39.859666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "嘉峪关酒泉机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JGN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937955"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.290555555 32.15)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "襄阳刘集机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XFN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937966"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.485 30.320277777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "恩施许家坪机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ENH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937973"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.776666666 25.851666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "赣州黄金机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KOW"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937984"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.958611111 25.088333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "兴义机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ACX"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1937997"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.615277777 32.980833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南阳姜营机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NNY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2034869"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.840833333 34.519722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "郑州新郑国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CGO"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2232102"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.391111111 24.2075)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "柳州白莲机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LZH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2232118"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.589444444 24.798888888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "泉州晋江机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JJN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2233112"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.479944444 30.556472222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宜昌三峡机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2235396"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.873611111 34.571666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "连云港白塔埠机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2235470"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.175833333 29.338611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "景德镇罗家机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JDZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2235480"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.042777777 36.5275)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "西宁曹家堡机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XNN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2264506"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.73888889 40.92638889)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "巴彦淖尔天吉泰机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "RLK"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2361055"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.628333333 37.746944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "太原武宿國際機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TYN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2421203"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.696666666 38.280833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "石家庄正定国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SJW"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2507600"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.387833333 34.741277777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "洛阳北郊机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LYA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2566737"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.032222222 29.344722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "义乌机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIW"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2579951"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(76.02 39.543055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "喀什徠寧國際機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KHG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2617942"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(129.018888888 47.751944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "伊春林都机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LDS"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2628900"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.731111111 39.968055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "秦皇岛山海关机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHP"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2630505"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(84.9525 45.466388888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "克拉玛依机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KRY"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2630866"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(81.330277777 43.955833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "伊犁伊宁国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2637229"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.05027778 30.58222222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "安庆天柱山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AQG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2661353"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.465277777 46.843333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "佳木斯松江国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JMU"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2668613"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(85.532777777 38.149444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "且末玉都机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "IQM"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2668990"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.000277777 27.700833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武夷山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WUS"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2733031"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.3749 22.0105)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "珠海機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZUH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2901996"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.912 47.3106)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿尔山伊尔施机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIE"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2902604"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(124.1175 50.371389)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "加格达奇机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JGD"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2903165"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.50777778 31.33083333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "上海江湾机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2983621"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(83.340833333 46.6725)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "塔城机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TCG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2983967"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(79.865 37.038611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "和田机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HTN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2983995"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(82.986944444 41.718055555)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "库车龟兹机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KCA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3085214"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.60027778 23.04833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "惠州平潭机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HUZ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3178230"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.20222222 33.13666667)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "汉中城固机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HZG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3206610"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.357 32.5292)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿壩紅原機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AHJ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3206675"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.14777778 33.77722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "淮安涟水机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HIA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3207552"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(90.84166667 38.20333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "海西茫崖机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HTT"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3234734"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.619444444 36.5075)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "兰州中川机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LHW"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3234757"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.759611111 21.973913888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "西双版纳嘎洒国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JHG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3238282"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.824102777 40.851422222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "呼和浩特白塔国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HET"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3238350"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.172441666 22.608266666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南宁吴圩国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NNG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3243613"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.800833333 26.538611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "贵阳龙洞堡国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KWE"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3243622"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.461944444 29.826666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "寧波櫟社國際機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NGB"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3267349"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.431388888 30.797777777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "万州五桥机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WXN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3267356"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.73444444 32.88194444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阜阳机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FUG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3267548"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(123.918055555 47.239722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "齐齐哈尔三家子机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NDG"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3270994"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.3925 38.321666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "银川河东机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "INC"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3272073"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(94.786111111 36.400611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "格尔木机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GOQ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3272822"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.411666666 35.046111111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "临沂启阳国际机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LYI"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3274137"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(89.5026 46.8039)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "富蕴机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FYN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3274565"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.68666667 30.74027778)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "池州九华山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JUH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3274816"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.6200293 34.8202863)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "甘南夏河机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GXH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3280881"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.699722222 27.441388888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "怀化芷江机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HJJ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3280908"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(83.38027778 43.43305556)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "新源那拉提机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NLT"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3281135"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(86.99805556 48.22111111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "布尔津喀纳斯机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KJI"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3281145"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.861111111 34.558333333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "天水麦积山机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "THQ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3500235"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.008 46.1953)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "乌兰浩特机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HLH"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3504538"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(127.308611111 50.172222222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "黑河機場"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HEK"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3538450"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.862222222 39.493888888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鄂尔多斯伊金霍洛机场"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DSN"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5259967"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(86.143055555 41.616388888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KRL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "库尔勒机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5473352"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.070833333 23.0825)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FUO"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "佛山沙堤機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5521565"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.91277778 25.82666667)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KOW"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "贛州黃金機場 (舊)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5580901"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.3016 34.4213)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GMQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "果洛玛沁机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3565600"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(123.01916667 45.50527778)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DBC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "白城長安機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3750906"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(102.184444444 27.989166666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XIC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "西昌青山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756103"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.756666666 27.327833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZAT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "昭通机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756119"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.739722222 31.43)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "MIG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "绵阳南郊机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756136"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.159722222 30.793888888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NAO"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南充高坪机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756143"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.959 22.7933)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SYM"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "普洱思茅机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756159"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.69333333 32.39)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GYS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "广元盘龙机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756164"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.126 36.2475)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CIH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长治王村机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756170"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.73 38.27)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "UYN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "榆林西沙机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756176"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.008055555 33.063611111)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "汉中西关机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3756194"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.43 31.132222222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DAX"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "达州河市机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3814343"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.855833333 41.104722222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AOG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鞍山腾鳌机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3886440"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(82.29972222 44.895)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BPL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "博乐阿拉山口机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3886447"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(93.669444444 42.8425)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HMI"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "哈密机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3886758"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.7 24.7839)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HCJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "河池金城江机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3886845"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.23888889 30.33305556)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "笕桥中央航校旧址"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3887015"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.618 26.7239)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HNY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "衡阳南岳机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3887941"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.62777778 26.90527778)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "衡阳八甲岭机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3888055"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.43 36.52388889)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HDG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "邯郸机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7267894"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.45888889 19.14055556)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BAR"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "琼海博鳌机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7313215"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.438 27.967)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WMT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "仁懷茅台機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7488572"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.96138889 28.38027778)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SQD"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "上饶三清山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7489162"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.42111111 24.97861111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HSC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "韶关丹霞机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7496471"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(85.891111111 44.241666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "石河子花园机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5918581"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.203055555 33.425833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YNZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "盐城机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5968461"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.890631 34.249083)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SIA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "西安西关机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6347650"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.33916667 34.75444444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "开封南郊机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6347960"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.98055556 26.97416667)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "KJH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "凱里黃平機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6450171"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.32972222 30.94777778)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GHN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "廣漢機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6542332"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.961666666 25.4525)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LLB"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "荔波机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6553665"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.6375 36.131111111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LFQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "臨汾喬李機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6556440"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.151666666 26.322777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HZH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "黎平机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6587733"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.97857 37.66009)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YNT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "烟台蓬莱国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6588610"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(89.0972 43.0303)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TLQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "吐魯番交河機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6588713"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.703888888 42.253888888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TNH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "通化三源浦機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6654081"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.979 26.6064)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LPF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "六盘水月照机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6674148"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.797 33.788)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LNL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "陇南成州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6711554"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.14277778 37.68333333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LLV"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "呂梁機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6963650"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.81388889 31.99833333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "南京大校场机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4073698"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.36644722 48.19949444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FYJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "抚远东极机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4420544"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.077777777 32.541388888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XAI"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "信阳明港机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4451353"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.993333333 39.725277777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TVS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "唐山三女河机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4503750"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.715 32.561666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YTY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "扬州泰州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4505797"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.057557 39.662501)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BPE"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "秦皇島北戴河機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4770684"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.873055555 26.260555555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AVA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "黄果树机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8015824"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.198333 43.905)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "长春大房身机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8044188"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.700697 25.418811)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "云南驿机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8044568"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.429166666 36.882777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XNT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "邢台褡裢机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8053504"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.525 28.858)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YBP"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宜賓五糧液機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8055062"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.612222222 26.345555555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LLF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "永州零陵机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8060965"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.73 38.2742)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "UYN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "榆林榆陽機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8070469"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.930833333 40.739166666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZQZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "张家口机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8075311"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.2463 27.8111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZYI"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "遵義新舟機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8214222"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.248055555 23.456666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "梧州长洲岛机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8215087"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.845 26.428055555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SQJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "三明沙县机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10822653"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.344 16.8328)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "永兴岛机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10850540"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.844722222 30.420277777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "新津机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10853593"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.706 31.064)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WSK"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "巫山神女峰机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10853774"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.308055555 27.803333333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YIC"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宜春明月山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10877536"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.75738889 27.54380556)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NLH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宁蒗泸沽湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10902403"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.12609444 39.75664444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "北京良乡机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10942985"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.5017 32.2598)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "如皋机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10947290"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.343889 36.133889)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AYN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "安阳殷都机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11074678"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.445 30.319)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TFU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "成都天府国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11124481"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.31268611 30.50975833)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武汉南湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11124707"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.24166667 30.6)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WJD"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武汉王家墩机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11139972"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.279 30.3222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "沙市机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11658798"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.1025 21.96158333)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阳江合山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14594698"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.7675 47.86583333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "NZL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "扎兰屯成吉思汗机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15090268"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.31666667 35.39972222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "RIZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "日照機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15635342"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.47 29.03)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LZO"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "泸州云龙机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16078142"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.6219 31.3344)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "高东海上救助机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16258986"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.62616 38.82286)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AXF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿拉善左旗巴彦浩特机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16258989"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.644 39.2133)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "RHT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿拉善右旗巴丹吉林机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16259133"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.001 42.0156)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "EJN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "额济纳旗桃来机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16259568"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.642 26.802)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WGN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "邵阳武冈机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16259679"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.692222222 29.465833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "CQW"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "武隆仙女山机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16259710"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.2818 29.3137)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YYA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "岳阳三荷机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16325329"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.1158 22.4939)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "粉嶺機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16924465"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.28 40.93)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JNZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "锦州湾机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17038405"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(90.2475 42.911666666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SXJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鄯善机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17499679"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7736 29.6364)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DZU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "大足登雲橋機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18169219"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(100.644 38.012)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HBQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "祁连机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18208361"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.098611111 23.401388888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WUZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "梧州西江机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18618966"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(122.35722222 40.54083333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YKH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "营口兰旗机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19659453"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.845833333 25.750555555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HCZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "郴州北湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19659470"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.5218 28.4972)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DXJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "湘西边城机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22100762"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.029722222 30.342777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "EHU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "鄂州花湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25080721"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(99.553611 31.755)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "GZG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "甘孜格萨尔机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29613918"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.84361 42.16556)"
+      },
+      "sLabel" : {
+        "type" : "literal",
+        "value" : "Q29613918"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29614047"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.82475 23.71763)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "平远军用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29618346"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.695 32.3894)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "老河口机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29624781"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(123.08086 41.27729)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "辽阳铁西机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29638616"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(129.6 46.32)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YLN"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "依兰机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29638678"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.88274 25.73434)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YUA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "元谋机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55715983"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.8875 9.551389)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "永暑礁机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56705156"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.58786 21.480319)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZHA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "湛江吴川国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58413255"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.465277777 36.476388888)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ENY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "延安南泥湾机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59619231"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.071833333 10.925694444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "渚碧礁机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60752625"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(110.1199 22.4334)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YLX"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "玉林福绵机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60763704"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.03448437 31.502056336)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LZG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阆中古城机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60775425"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.184471 34.410508)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LYG"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "连云港花果山国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60994980"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.408 34.9074)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "枣庄翼云机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61702459"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.573055555 40.479722222)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HET"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "呼和浩特盛乐国际机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64214846"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.107222 30.504167)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DEQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "德清莫干山通用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96759986"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.505892 9.920605)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "美济礁机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98074668"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.911111111 33.561111111)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BZJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "亳州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105178478"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.45 30.283333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "SHS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "荊州沙市機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107621242"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(75.29227 37.66271)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HQL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "塔什库尔干红其拉甫机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107723739"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(86.80099 28.60444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DDR"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "日喀则定日机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108364345"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(81.1433 30.3926)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "APJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿里普兰机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108810731"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.5258 30.6763)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HZU"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "成都淮州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108935370"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.44 31.04)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DZH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "达州金垭机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109256966"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.847777777 44.456944444)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HSF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "绥芬河东宁机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109345729"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.1798 29.3579)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JDE"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "建德千岛湖通用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109365401"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.079444444 32.89)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "明光女山湖機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35324119"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.276956 34.837554)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HSJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "郑州上街机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39060573"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.923055555 28.468055555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LIJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "丽水机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47542529"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.73688889 35.21183333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HZA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "菏泽牡丹机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48797442"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(81.160555555 43.1075)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZFL"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "昭苏天马机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48896842"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.905555555 31.3125)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "無錫丁蜀機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48929178"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.663888888 31.102777777)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "WHA"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "芜湖宣州机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35266980"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.93779 48.57615)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "XRQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "新巴爾虎右旗寶格德機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113038977"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(81.246944444 40.464166666)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ACF"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "阿拉尔塔里木机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113046561"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.42075 30.681722222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sanhupa airstrip"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113212298"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(92.344444444 28.4225)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LGZ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "山南隆子机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116783692"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.340546341 26.855260289)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "威宁草海机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q121190509"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(118.70215 34.8696)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "临沂蛟龙通用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122418179"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(89.5945 44.183)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "JBK"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "奇台江布拉克机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122609878"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.461944444 35.870833333)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HQQ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "安阳红旗渠机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637685"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.6993 27.2117)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "ZAT"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "昭通昭阳机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637686"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(93.1311 43.7546)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DHH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "巴里坤大河机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637753"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.6149 25.8822)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Panzhou Guanshan Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637811"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.058333333 33.165555555)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "BFY"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "蚌埠滕湖机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122637817"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.1631 28.121)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "DEJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "铜仁德江机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122638003"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(83.9729 42.9766)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HJB"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "和静巴音布鲁克机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123469762"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.851 30.42225)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chengdu Xinjin Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124295878"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.0588 30.9844)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "荊門漳河機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124435828"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(87.840055555 47.227277777)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "北屯丰庆机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129984902"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.45 32.116666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "肥東白龍機場"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130224595"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.7 31.796111111)"
+      },
+      "sLabel" : {
+        "type" : "literal",
+        "value" : "Q130224595"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130224598"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.3 34.542222222)"
+      },
+      "sLabel" : {
+        "type" : "literal",
+        "value" : "Q130224598"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130225017"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(115.420833333 33.301388888)"
+      },
+      "sLabel" : {
+        "type" : "literal",
+        "value" : "Q130225017"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130603624"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.101944444 37.146666666)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "济南商河通用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131364075"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(97.902017 24.266309)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LCS"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "陇川广宋机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131364085"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(99.544668 26.64698)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "LFH"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "兰坪丰华机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131364095"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.409875 24.295805)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "弥勒东风机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131364102"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(99.836138 24.622488)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "FQJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "凤庆中和机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133812469"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.246945 29.1263863)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "HEW"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "东阳横店通用机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136440325"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(87.18625 42.183629)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malan Air Base"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137639758"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.559166666 37.826944444)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taiyuan Qinxian Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137829759"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.524722222 37.931388888)"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taiyuan Guangshe Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139621435"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.0095 29.3568)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "YGA"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yongchuan Da'an General Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139737332"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.4231 37.5036)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "TYC"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taiyuan Yaocheng Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139737382"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.7181 32.235)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "AZJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zhenjiang Dalu Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139737415"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.8099 37.8048)"
+      },
+      "iata" : {
+        "type" : "literal",
+        "value" : "PNJ"
+      },
+      "sLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Penglai Shahekou Airport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142227888"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.675278 29.167222)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宁波宁海机场"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142227892"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.3594 30.3619)"
+      },
+      "sLabel" : {
+        "xml:lang" : "zh",
+        "type" : "literal",
+        "value" : "宁波前湾机场"
+      }
+    } ]
+  }
+}

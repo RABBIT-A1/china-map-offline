@@ -1,0 +1,8 @@
+SELECT ?s ?sLabel ?coord ?iata WHERE {
+  ?s wdt:P31/wdt:P279* wd:Q55488 .
+  ?s wdt:P17 wd:Q148 .
+  ?s wdt:P625 ?coord .
+  OPTIONAL { ?s wdt:P238 ?iata }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,zh-hans,zh-cn,en". }
+}
+LIMIT 30000

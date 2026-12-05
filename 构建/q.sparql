@@ -1,0 +1,5 @@
+SELECT (COUNT(?s) AS ?c) WHERE {
+  ?s wdt:P31/wdt:P279* wd:Q55488 .
+  ?s wdt:P17 wd:Q148 .
+  ?s wdt:P625 ?coord .
+}

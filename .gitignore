@@ -1,0 +1,29 @@
+# 构建中间产物（体积大、可重新抓取）
+构建/cache/
+构建/poiraw/
+构建/raw_osm/
+构建/wd_station.json
+构建/*.log
+构建/*.q
+构建/t_*.json
+构建/airports.dat
+构建/poi_sc.json
+构建/gh_prep.py
+
+# 过程截图（修复前后对照，不随仓库发布）
+截图/*修复前*
+截图/*失败*
+
+# Python / 编辑器 / 系统
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 本机临时文件
+*.tmp
+*.crdownload
