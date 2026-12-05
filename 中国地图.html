@@ -389,7 +389,7 @@
     <label class="row"><input type="checkbox" id="tFocus" checked>聚焦当前省份</label>
     <label class="row"><input type="checkbox" id="tInset" checked>南海诸岛插图</label>
     <div id="legend">
-      <div><span class="sw" style="border-color:rgba(198,219,251,.75)"></span>省界</div>
+      <div><span class="sw" style="border-color:#ffffff;border-top-width:2.6px"></span>省界</div>
       <div><span class="sw" style="border-color:rgba(143,182,223,.9);border-top-width:1px;border-top-style:dashed"></span>市界</div>
       <div><span class="sw" style="border-color:rgba(111,156,201,.6);border-top-width:1px;border-top-style:dashed"></span>区县界</div>
       <div><span style="width:11px;height:11px;border-radius:3px;border:1px solid #6ec8ff;color:#c9ecff;display:grid;place-items:center;flex:0 0 auto"><svg viewBox="0 0 24 24" style="width:7px;height:7px;fill:currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>机场</div>
@@ -564,14 +564,16 @@ var PLABELS = [];
 // 省份的三种状态配色，深/浅主题各一套（applyFocus 与 hover 都走这里，别再硬编码颜色）
 function provStyle(kind){
   var dark = {
-    hot:   {fillOpacity:.42, opacity:1,    color:'#f4f9ff', weight:1.8},
-    dim:   {fillOpacity:.13, opacity:.42,  color:'#9db6d8', weight:1.1},
-    normal:{fillOpacity:.28, opacity:.62,  color:'#c6dbfb', weight:1.35}
+    // 省界一律白色实线，永远最粗；市界即使转实线也只有它一半粗
+    hot:   {fillOpacity:.42, opacity:1,    color:'#ffffff', weight:3.0},
+    dim:   {fillOpacity:.13, opacity:.75,  color:'#ffffff', weight:2.4},
+    normal:{fillOpacity:.28, opacity:.9,   color:'#ffffff', weight:2.6}
   };
   var light = {
-    hot:   {fillOpacity:.55, opacity:1,    color:'#17456f', weight:1.9},
-    dim:   {fillOpacity:.5, opacity:.9,   color:'#6f879f', weight:1.15},
-    normal:{fillOpacity:1, opacity:1,    color:'#3a5a7f', weight:1.5}
+    // 浅色主题换成深墨实线（白底上白线看不见），逻辑同样是“实线 + 最粗”
+    hot:   {fillOpacity:.55, opacity:1,    color:'#08192a', weight:2.4},
+    dim:   {fillOpacity:.5, opacity:.85,   color:'#47617c', weight:1.8},
+    normal:{fillOpacity:1, opacity:1,      color:'#0f2233', weight:2.0}
   };
   return (lightMode ? light : dark)[kind];
 }
@@ -581,16 +583,16 @@ function cityEdgeStyle(){
   // 只到市级时用虚线（比省界轻得多，避免和省界抢层级）；区县出来后转实线，把层级让给区县虚线
   var solid = !!(map && map.getZoom() >= DIST_MIN);
   if (lightMode) return solid
-    ? {color:'#1e3a57', weight:1.5, opacity:1, dashArray:null}
-    : {color:'#4f6b89', weight:1.2, opacity:1, dashArray:'5 4'};
+    ? {color:'#1a2d3f', weight:1.2, opacity:.95, dashArray:null}
+    : {color:'#4f6b89', weight:1.1, opacity:1,  dashArray:'5 4'};
   return solid
-    ? {color:'#dcecff', weight:1.6, opacity:.92, dashArray:null}
-    : {color:'#8fb6df', weight:1,   opacity:.82, dashArray:'5 4'};
+    ? {color:'#ffffff', weight:1.0, opacity:.5, dashArray:null}
+    : {color:'#8fb6df', weight:1,   opacity:.85, dashArray:'5 4'};
 }
 function distEdgeStyle(){
   return lightMode
-    ? {color:'#3f5f7d', weight:1.25, opacity:1, dashArray:'5 3'}
-    : {color:'#8bb4dc', weight:.9, opacity:.5, dashArray:'3 4'};
+    ? {color:'#5c7f9f', weight:1, opacity:.9, dashArray:'4 3'}
+    : {color:'#8bb4dc', weight:.85, opacity:.45, dashArray:'3 4'};
 }
 NAMED.forEach(function(f, i){
   var ll = ringsOf(f);
@@ -1222,9 +1224,9 @@ function applyZoomLayers(){
     var sws = document.querySelectorAll('#legend .sw');
     if (sws[1]){
       sws[1].style.borderTopStyle = solid ? 'solid' : 'dashed';
-      sws[1].style.borderTopWidth = solid ? '2px' : '1px';
+      sws[1].style.borderTopWidth = solid ? '1.5px' : '1px';
       sws[1].style.borderTopColor = solid
-        ? (lightMode ? 'rgba(30,58,87,1)' : 'rgba(220,236,255,.95)')
+        ? (lightMode ? 'rgba(34,56,76,.9)' : 'rgba(255,255,255,.62)')
         : (lightMode ? 'rgba(79,107,137,1)' : 'rgba(143,182,223,.9)');
     }
   }
